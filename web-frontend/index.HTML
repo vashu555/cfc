@@ -417,7 +417,15 @@
         <div class="max-w-5xl mx-auto">
             <div class="flex justify-between items-center mb-10">
                 <h1 class="text-3xl font-bold text-slate-900" id="cust-greeting">Loading...</h1>
-                <button onclick="handleLogout()" class="text-slate-500 hover:text-red-500 font-semibold text-sm">Logout</button>
+                <div class="relative group">
+                    <button class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </button>
+                    <div class="hidden group-hover:block absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg z-50">
+                        <button onclick="openProfileSettings('customer')" class="w-full text-left px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-t-xl">Profile Setting</button>
+                        <button onclick="handleLogout()" class="w-full text-left px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-b-xl">Logout</button>
+                    </div>
+                </div>
             </div>
             <div class="grid md:grid-cols-2 gap-6 mb-8">
                 <!-- AUM Card -->
@@ -432,6 +440,37 @@
                         <p class="text-3xl font-bold" id="cust-market-val">--</p>
                         <span class="bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded text-sm font-bold" id="cust-market-change">--</span>
                     </div>
+                </div>
+            </div>
+
+            <div class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-8">
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm text-slate-500 mb-1">Become Introducer</p>
+                        <p class="text-xs text-slate-400">One-way switch. Once enabled, it cannot be switched off.</p>
+                    </div>
+                    <button id="cust-become-intro-btn" onclick="handleBecomeIntroducer()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-colors">
+                        Enable
+                    </button>
+                </div>
+                <p id="cust-become-intro-status" class="text-xs text-slate-500 mt-3 hidden"></p>
+            </div>
+
+            <div class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-8">
+                <p class="text-sm font-semibold text-slate-700 mb-3">Default Dashboard</p>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold text-slate-600">Customer</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input id="cust-default-toggle" type="checkbox" class="sr-only peer" onchange="handleDefaultToggle(this.checked)">
+                        <div class="w-12 h-6 bg-slate-300 rounded-full peer peer-checked:bg-indigo-600 transition-colors"></div>
+                        <div class="absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform peer-checked:translate-x-6"></div>
+                    </label>
+                    <span class="text-xs font-semibold text-slate-600">Introducer</span>
+                </div>
+                <div class="mt-3">
+                    <button id="cust-switch-intro-btn" onclick="switchDashboard('introducer')" class="bg-indigo-600 text-white px-3 py-2 rounded-lg text-xs font-semibold hidden">
+                        Switch to Introducer Dashboard
+                    </button>
                 </div>
             </div>
             
@@ -456,7 +495,15 @@
                         </button>
                     </div>
                 </div>
-                <button onclick="handleLogout()" class="text-slate-500 hover:text-red-500 font-semibold text-sm">Logout</button>
+                <div class="relative group">
+                    <button class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </button>
+                    <div class="hidden group-hover:block absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg z-50">
+                        <button onclick="openProfileSettings('introducer')" class="w-full text-left px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-t-xl">Profile Setting</button>
+                        <button onclick="handleLogout()" class="w-full text-left px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-b-xl">Logout</button>
+                    </div>
+                </div>
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -478,19 +525,67 @@
                 </div>
             </div>
 
-            <h2 class="text-xl font-bold mb-4">Recent Leads</h2>
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-8">
+                <p class="text-sm font-semibold text-slate-700 mb-3">Default Dashboard</p>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold text-slate-600">Customer</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input id="intro-default-toggle" type="checkbox" class="sr-only peer" onchange="handleDefaultToggle(this.checked)">
+                        <div class="w-12 h-6 bg-slate-300 rounded-full peer peer-checked:bg-indigo-600 transition-colors"></div>
+                        <div class="absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform peer-checked:translate-x-6"></div>
+                    </label>
+                    <span class="text-xs font-semibold text-slate-600">Introducer</span>
+                </div>
+                <div class="mt-3">
+                    <button onclick="switchDashboard('customer')" class="bg-slate-800 text-white px-3 py-2 rounded-lg text-xs font-semibold">
+                        Switch to Customer Dashboard
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                <h2 class="text-lg font-bold mb-4">Add Lead (Non-converted)</h2>
+                <form id="intro-add-lead-form" onsubmit="handleAddLead(event)" class="grid md:grid-cols-4 gap-3">
+                    <input id="lead-first-name" type="text" placeholder="First Name" required class="px-3 py-2 border border-slate-200 rounded-lg">
+                    <input id="lead-last-name" type="text" placeholder="Last Name" required class="px-3 py-2 border border-slate-200 rounded-lg">
+                    <input id="lead-email" type="email" placeholder="Email" required class="px-3 py-2 border border-slate-200 rounded-lg">
+                    <input id="lead-phone" type="text" placeholder="Phone Number" required class="px-3 py-2 border border-slate-200 rounded-lg">
+                    <button id="lead-add-btn" type="submit" class="md:col-span-4 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">Add Lead</button>
+                </form>
+            </div>
+
+            <div class="flex gap-2 mb-4">
+                <button id="intro-tab-customers" onclick="setIntroducerTab('customers')" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold">Customers</button>
+                <button id="intro-tab-leads" onclick="setIntroducerTab('leads')" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold">Leads</button>
+            </div>
+
+            <div id="intro-customers-wrap" class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                 <table class="w-full text-left text-sm">
                     <thead class="bg-slate-50 text-slate-500">
                         <tr>
-                            <th class="p-4 font-medium">Lead ID</th>
+                            <th class="p-4 font-medium">Name</th>
+                            <th class="p-4 font-medium">Email</th>
+                            <th class="p-4 font-medium">Phone</th>
                             <th class="p-4 font-medium">Status</th>
                             <th class="p-4 font-medium">Date</th>
                         </tr>
                     </thead>
-                    <tbody id="intro-lead-list" class="divide-y divide-slate-100">
-                        <!-- Injected via API -->
-                    </tbody>
+                    <tbody id="intro-customers-list" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <div id="intro-leads-wrap" class="hidden bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500">
+                        <tr>
+                            <th class="p-4 font-medium">Name</th>
+                            <th class="p-4 font-medium">Email</th>
+                            <th class="p-4 font-medium">Phone</th>
+                            <th class="p-4 font-medium">Status</th>
+                            <th class="p-4 font-medium">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="intro-lead-list" class="divide-y divide-slate-100"></tbody>
                 </table>
             </div>
         </div>
@@ -568,6 +663,55 @@
         </div>
     </div>
 
+    <div id="profile-modal" class="hidden fixed inset-0 z-[70] bg-black/40 p-4 md:p-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800">Profile Setting</h3>
+                <button onclick="closeProfileSettings()" class="text-slate-500 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="grid md:grid-cols-4 min-h-[420px]">
+                <div class="md:col-span-1 border-r border-slate-100 p-4 space-y-2 bg-slate-50">
+                    <button id="profile-tab-personal" onclick="setProfileTab('personal')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm">Personal Details</button>
+                    <button id="profile-tab-role" onclick="setProfileTab('role')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-white hidden">Role Settings</button>
+                    <button id="profile-tab-default" onclick="setProfileTab('default')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-white">Default Dashboard</button>
+                </div>
+                <div class="md:col-span-3 p-6">
+                    <div id="profile-pane-personal" class="space-y-4">
+                        <h4 class="text-base font-bold text-slate-800">Personal Details</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100"><p class="text-xs text-slate-500">First Name</p><p id="profile-first-name" class="font-semibold text-slate-800">--</p></div>
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100"><p class="text-xs text-slate-500">Last Name</p><p id="profile-last-name" class="font-semibold text-slate-800">--</p></div>
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100"><p class="text-xs text-slate-500">Email</p><p id="profile-email" class="font-semibold text-slate-800">--</p></div>
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100"><p class="text-xs text-slate-500">Phone</p><p id="profile-phone" class="font-semibold text-slate-800">--</p></div>
+                        </div>
+                    </div>
+                    <div id="profile-pane-role" class="space-y-4 hidden">
+                        <h4 class="text-base font-bold text-slate-800">Role Settings</h4>
+                        <p id="profile-role-help" class="text-sm text-slate-500">--</p>
+                        <button id="profile-role-action-btn" onclick="handleRoleActionFromProfile()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">Apply</button>
+                    </div>
+                    <div id="profile-pane-default" class="space-y-4 hidden">
+                        <h4 class="text-base font-bold text-slate-800">Default Dashboard</h4>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-semibold text-slate-600">Customer</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input id="profile-default-toggle" type="checkbox" class="sr-only peer" onchange="handleDefaultToggle(this.checked)">
+                                <div class="w-12 h-6 bg-slate-300 rounded-full peer peer-checked:bg-indigo-600 transition-colors"></div>
+                                <div class="absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform peer-checked:translate-x-6"></div>
+                            </label>
+                            <span class="text-xs font-semibold text-slate-600">Introducer</span>
+                        </div>
+                        <button id="profile-switch-btn" onclick="switchDashboardFromProfile()" class="bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-semibold">Switch Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed top-4 right-4 z-[90] space-y-2"></div>
+
     <!-- ========================================== -->
     <!-- APPLICATION LOGIC (Vanilla JS) -->
     <!-- ========================================== -->
@@ -578,6 +722,9 @@
         let currentIdentifier = '';
         let verifiedSignupEmail = '';
         let hubspotPrefill = null;
+        let currentDashboardView = 'customer';
+        let profileData = null;
+        let profileRoleAction = null;
 
         const rolesData = {
             introducer: { 
@@ -645,7 +792,8 @@
 
             if (user) {
                 // If they are already logged in, go straight to their dashboard
-                loadDashboard(user.role, user.id);
+                const defaultDash = user.default_dashboard || user.role || 'customer';
+                loadDashboard(defaultDash, user.id);
             } else if (refCode) {
                 // Auto-route to Customer Signup if ?ref= is present in URL
                 navigateTo('view-auth');
@@ -653,11 +801,7 @@
                 setAuthMode('signup');
                 
                 // Pre-fill and lock the referral input field
-                const refInput = document.getElementById('auth-input-ref');
-                refInput.value = refCode;
-                refInput.setAttribute('readonly', 'true');
-                refInput.classList.remove('bg-white');
-                refInput.classList.add('bg-slate-100', 'text-slate-500', 'cursor-not-allowed', 'border-slate-300');
+                setReferralInput(refCode, true);
                 
                 // Show a welcome alert
                 showAlert(`Referral code ${refCode} applied automatically!`, 'info');
@@ -681,6 +825,13 @@
             
             document.getElementById(viewId).classList.remove('hidden');
             document.getElementById(viewId).classList.add('block');
+
+            // Default auth entry should be simple login (no role selection).
+            if (viewId === 'view-auth') {
+                currentAuthMode = 'login';
+                resetAuthForm();
+            }
+
             window.scrollTo(0,0);
         }
 
@@ -772,6 +923,26 @@
             document.getElementById('auth-alert').classList.add('hidden'); 
         }
 
+        function showToast(message, type = 'info', duration = 3000) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const base = "px-4 py-3 rounded-lg text-sm font-semibold shadow-lg border";
+            let styleClass = "bg-slate-900 text-white border-slate-800";
+            if (type === 'success') {
+                styleClass = "bg-emerald-600 text-white border-emerald-700";
+            } else if (type === 'error') {
+                styleClass = "bg-red-600 text-white border-red-700";
+            } else if (type === 'warning') {
+                styleClass = "bg-amber-500 text-white border-amber-600";
+            }
+            toast.className = `${base} ${styleClass} animate-fade-in`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, duration);
+        }
+
         function getAuthHeaders() {
             const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
             const headers = {};
@@ -785,6 +956,20 @@
             document.getElementById('auth-hubspot-banner').classList.add('hidden');
         }
 
+        function setReferralInput(value, locked) {
+            const refInput = document.getElementById('auth-input-ref');
+            refInput.value = value || '';
+            if (locked) {
+                refInput.setAttribute('readonly', 'true');
+                refInput.classList.remove('bg-white');
+                refInput.classList.add('bg-slate-100', 'text-slate-500', 'cursor-not-allowed', 'border-slate-300');
+            } else {
+                refInput.removeAttribute('readonly');
+                refInput.classList.remove('bg-slate-100', 'text-slate-500', 'cursor-not-allowed', 'border-slate-300');
+                refInput.classList.add('bg-white');
+            }
+        }
+
         function applyHubspotPrefill(prefill) {
             hubspotPrefill = prefill || null;
             if (prefill && prefill.found) {
@@ -792,6 +977,9 @@
                 document.getElementById('auth-input-first-name').value = prefill.first_name || '';
                 document.getElementById('auth-input-last-name').value = prefill.last_name || '';
                 document.getElementById('auth-input-phone-number').value = prefill.phone_number || '';
+                if (prefill.referral_code_used) {
+                    setReferralInput(prefill.referral_code_used, true);
+                }
             } else {
                 hideHubspotBanner();
             }
@@ -812,17 +1000,20 @@
             const subtitleEl = document.getElementById('auth-form-subtitle');
             const modeTextEl = document.getElementById('auth-mode-text');
             const modeBtnEl = document.getElementById('auth-mode-btn');
+            const roleToggle = document.getElementById('auth-role-toggle');
             
             if (mode === 'login') {
                 titleEl.innerText = "Welcome Back";
                 subtitleEl.innerText = "Enter your details to securely access your account.";
                 modeTextEl.innerText = "Don't have an account? ";
                 modeBtnEl.innerText = "Sign up";
+                roleToggle.classList.add('hidden');
             } else {
                 titleEl.innerText = "Create Account";
                 subtitleEl.innerText = "Verify your email first, then complete your profile.";
                 modeTextEl.innerText = "Already have an account? ";
                 modeBtnEl.innerText = "Log in";
+                roleToggle.classList.remove('hidden');
             }
 
             updateIdentifierInputMode();
@@ -840,13 +1031,13 @@
                 authIconIdnt.setAttribute('data-lucide', 'mail');
             } else {
                 authLabelIdnt.innerText = "Email or Phone";
-                authInputIdnt.placeholder = currentAuthRole === 'introducer' ? "partner@email.com or +971..." : "customer@email.com or +971...";
+                authInputIdnt.placeholder = "Enter email or phone number";
                 authInputIdnt.type = "text";
                 authIconIdnt.setAttribute('data-lucide', 'mail');
             }
 
             const profileRefContainer = document.getElementById('auth-profile-ref-container');
-            if (currentAuthRole === 'customer') {
+            if (currentAuthMode === 'signup' && currentAuthRole === 'customer') {
                 profileRefContainer.classList.remove('hidden');
             } else {
                 profileRefContainer.classList.add('hidden');
@@ -882,12 +1073,12 @@
             document.getElementById('form-identifier').classList.remove('hidden');
             document.getElementById('form-otp').classList.add('hidden');
             document.getElementById('form-profile').classList.add('hidden');
-            document.getElementById('auth-role-toggle').classList.remove('hidden');
             document.getElementById('auth-mode-container').classList.remove('hidden');
             document.getElementById('auth-input-otp').value = '';
             document.getElementById('auth-input-first-name').value = '';
             document.getElementById('auth-input-last-name').value = '';
             document.getElementById('auth-input-phone-number').value = '';
+            setReferralInput('', false);
             setAuthMode(currentAuthMode);
             currentIdentifier = '';
             verifiedSignupEmail = '';
@@ -956,7 +1147,7 @@
                     // Logic: Tried to Log In, but does not exist
                     if (currentAuthMode === 'login' && (status === 404 || errMsg.includes('not found') || errMsg.includes('not registered'))) {
                         setAuthMode('signup');
-                        showAlert(`We couldn't find an ${currentAuthRole} account for those details. Let's get you signed up!`, "info");
+                        showAlert("We couldn't find an account for those details. Let's get you signed up!", "info");
                         return;
                     }
                     
@@ -966,7 +1157,6 @@
 
                 // UI Transition on Success
                 document.getElementById('form-identifier').classList.add('hidden');
-                document.getElementById('auth-role-toggle').classList.add('hidden');
                 document.getElementById('auth-mode-container').classList.add('hidden');
                 document.getElementById('form-otp').classList.remove('hidden');
                 
@@ -1045,7 +1235,8 @@
                 };
                 
                 localStorage.setItem('cfc_user', JSON.stringify(userToStore));
-                loadDashboard(userRole, userId);
+                const defaultDash = userToStore.default_dashboard || userRole || 'customer';
+                loadDashboard(defaultDash, userId);
 
             } catch (error) {
                 if (error.message === 'Failed to fetch') {
@@ -1119,7 +1310,8 @@
                     id: userId
                 }));
 
-                loadDashboard(userRole, userId);
+                const defaultDash = userData.default_dashboard || userRole || 'customer';
+                loadDashboard(defaultDash, userId);
             } catch (error) {
                 showAlert(`Signup Failed: ${error.message}`, "error");
             } finally {
@@ -1130,6 +1322,7 @@
 
         // --- DASHBOARDS ---
         async function loadDashboard(role, userId) {
+            currentDashboardView = role;
             
             if (role === 'customer') {
                 navigateTo('view-dash-customer');
@@ -1146,6 +1339,34 @@
                     document.getElementById('cust-aum').innerText = '₹' + (dashData.my_aum || 0).toLocaleString();
                     document.getElementById('cust-market-val').innerText = dashData.market_update?.nifty_50 || "--";
                     document.getElementById('cust-market-change').innerText = dashData.market_update?.status || "--";
+
+                    const becomeBtn = document.getElementById('cust-become-intro-btn');
+                    const becomeStatus = document.getElementById('cust-become-intro-status');
+                    const switchIntroBtn = document.getElementById('cust-switch-intro-btn');
+                    const custDefaultToggle = document.getElementById('cust-default-toggle');
+                    if (dashData.can_become_introducer) {
+                        becomeBtn.disabled = false;
+                        becomeBtn.className = "bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-colors";
+                        becomeBtn.innerText = "Enable";
+                        becomeStatus.classList.add('hidden');
+                        becomeStatus.innerText = "";
+                    } else {
+                        becomeBtn.disabled = true;
+                        becomeBtn.className = "bg-slate-300 text-slate-600 px-4 py-2 rounded-lg text-sm font-semibold cursor-not-allowed";
+                        becomeBtn.innerText = "Enabled";
+                        becomeStatus.classList.remove('hidden');
+                        becomeStatus.innerText = "Already enabled.";
+                    }
+
+                    if (dashData.can_access_introducer) {
+                        switchIntroBtn.classList.remove('hidden');
+                        custDefaultToggle.disabled = false;
+                        custDefaultToggle.checked = (dashData.default_dashboard === 'introducer');
+                    } else {
+                        switchIntroBtn.classList.add('hidden');
+                        custDefaultToggle.checked = false;
+                        custDefaultToggle.disabled = true;
+                    }
                 } catch (err) { 
                     console.error(err);
                     alert("Backend Error: Could not load customer dashboard.");
@@ -1193,36 +1414,41 @@
             else if (role === 'introducer') {
                 navigateTo('view-dash-introducer');
                 try {
-                    const [dashRes, leadsRes] = await Promise.all([
+                    const [dashRes, contactsRes] = await Promise.all([
                         fetch(`${API_BASE_URL}/introducer/dashboard/${userId}`, {
                             headers: getAuthHeaders()
                         }),
-                        fetch(`${API_BASE_URL}/introducer/leads/${userId}`, {
+                        fetch(`${API_BASE_URL}/introducer/contacts/${userId}`, {
                             headers: getAuthHeaders()
                         })
                     ]);
                     
-                    if(!dashRes.ok || !leadsRes.ok) {
+                    if(!dashRes.ok || !contactsRes.ok) {
                         throw new Error("Failed to fetch introducer data");
                     }
                     
                     const dashData = await dashRes.json();
-                    const leadsData = await leadsRes.json();
+                    const contactsData = await contactsRes.json();
                     
                     document.getElementById('intro-ref-code').innerText = dashData.code;
                     document.getElementById('intro-stat-total').innerText = dashData.stats?.total_referred || 0;
                     document.getElementById('intro-stat-conv').innerText = dashData.stats?.total_converted || 0;
                     document.getElementById('intro-stat-rate').innerText = dashData.stats?.rate || "0%";
                     document.getElementById('intro-stat-earn').innerText = '₹' + (dashData.stats?.earnings || 0).toLocaleString();
+                    const introDefaultToggle = document.getElementById('intro-default-toggle');
+                    introDefaultToggle.checked = (dashData.default_dashboard === 'introducer');
+                    introDefaultToggle.disabled = false;
                     
-                    const leadsHtml = leadsData.map(lead => {
+                    const leadsHtml = (contactsData.leads || []).map(lead => {
                         const statusClass = lead.status === 'converted' 
                             ? 'bg-emerald-100 text-emerald-700' 
                             : 'bg-amber-100 text-amber-700';
                             
                         return `
                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="p-4 font-mono text-slate-600">${lead.id}</td>
+                                <td class="p-4 text-slate-700">${lead.first_name || ''} ${lead.last_name || ''}</td>
+                                <td class="p-4 text-slate-600">${lead.email || '-'}</td>
+                                <td class="p-4 text-slate-600">${lead.phone_number || '-'}</td>
                                 <td class="p-4">
                                     <span class="px-2 py-1 rounded text-xs font-bold uppercase tracking-wider ${statusClass}">
                                         ${lead.status}
@@ -1231,9 +1457,31 @@
                                 <td class="p-4 text-slate-500">${lead.date}</td>
                             </tr>
                         `;
-                    }).join('');
+                    }).join('') || '<tr><td class="p-4 text-slate-500" colspan="5">No leads yet</td></tr>';
                     
+                    const customersHtml = (contactsData.customers || []).map(customer => {
+                        const statusClass = customer.status === 'converted'
+                            ? 'bg-emerald-100 text-emerald-700'
+                            : 'bg-amber-100 text-amber-700';
+
+                        return `
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 text-slate-700">${customer.first_name || ''} ${customer.last_name || ''}</td>
+                                <td class="p-4 text-slate-600">${customer.email || '-'}</td>
+                                <td class="p-4 text-slate-600">${customer.phone_number || '-'}</td>
+                                <td class="p-4">
+                                    <span class="px-2 py-1 rounded text-xs font-bold uppercase tracking-wider ${statusClass}">
+                                        ${customer.status}
+                                    </span>
+                                </td>
+                                <td class="p-4 text-slate-500">${customer.date}</td>
+                            </tr>
+                        `;
+                    }).join('') || '<tr><td class="p-4 text-slate-500" colspan="5">No customers yet</td></tr>';
+
                     document.getElementById('intro-lead-list').innerHTML = leadsHtml;
+                    document.getElementById('intro-customers-list').innerHTML = customersHtml;
+                    setIntroducerTab('customers');
 
                 } catch (err) { 
                     console.error(err);
@@ -1243,6 +1491,317 @@
             else {
                 alert(`Error: Unknown role '${role}' returned from backend.`);
                 navigateTo('view-landing');
+            }
+        }
+
+        async function handleBecomeIntroducer() {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id || !user.token) {
+                showToast("Please login again.", "error");
+                return;
+            }
+
+            const btn = document.getElementById('cust-become-intro-btn');
+            const statusText = document.getElementById('cust-become-intro-status');
+            const originalBtnHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="inline-flex items-center gap-2"><span class="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>Enabling...</span>';
+            statusText.classList.remove('hidden');
+            statusText.innerText = "Enabling introducer capability...";
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/customer/become-introducer/${user.id}`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.detail || data.message || "Failed to enable introducer mode.");
+                }
+
+                const updatedUser = {
+                    ...user,
+                    role: user.role || "customer",
+                    is_introducer: true,
+                    can_access_introducer: true,
+                    default_dashboard: data.default_dashboard || user.default_dashboard || "customer",
+                    referral_code: data.referral_code || user.referral_code,
+                    token: data.token || user.token,
+                };
+                localStorage.setItem('cfc_user', JSON.stringify(updatedUser));
+                showToast(data.message || "Introducer mode enabled.", "success");
+                loadDashboard("introducer", user.id);
+            } catch (err) {
+                showToast(err.message, "error");
+                statusText.innerText = err.message;
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+            }
+        }
+
+        async function openProfileSettings(fromDashboard) {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id || !user.token) {
+                alert("Please login again.");
+                return;
+            }
+
+            currentDashboardView = fromDashboard || currentDashboardView || 'customer';
+            profileRoleAction = null;
+            profileData = null;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/profile/${user.id}`, {
+                    headers: getAuthHeaders()
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.detail || data.message || "Failed to load profile.");
+                }
+                profileData = data;
+
+                const firstName = data.hubspot?.first_name || data.local?.first_name || '--';
+                const lastName = data.hubspot?.last_name || data.local?.last_name || '--';
+                const phone = data.hubspot?.phone_number || data.local?.phone_number || '--';
+                const email = data.email || '--';
+
+                document.getElementById('profile-first-name').innerText = firstName;
+                document.getElementById('profile-last-name').innerText = lastName;
+                document.getElementById('profile-phone').innerText = phone;
+                document.getElementById('profile-email').innerText = email;
+
+                const roleTab = document.getElementById('profile-tab-role');
+                const roleHelp = document.getElementById('profile-role-help');
+                const roleBtn = document.getElementById('profile-role-action-btn');
+
+                if (data.can_access_customer && data.can_access_introducer) {
+                    roleTab.classList.add('hidden');
+                    profileRoleAction = null;
+                } else if (currentDashboardView === 'customer' && data.can_access_customer && !data.can_access_introducer) {
+                    roleTab.classList.remove('hidden');
+                    roleHelp.innerText = "Enable Introducer capability while keeping customer capability.";
+                    roleBtn.innerText = "Become Introducer";
+                    profileRoleAction = 'become_introducer';
+                } else if (currentDashboardView === 'introducer' && data.can_access_introducer && !data.can_access_customer) {
+                    roleTab.classList.remove('hidden');
+                    roleHelp.innerText = "Enable Customer capability while keeping introducer capability.";
+                    roleBtn.innerText = "Become Customer";
+                    profileRoleAction = 'become_customer';
+                } else {
+                    roleTab.classList.add('hidden');
+                    profileRoleAction = null;
+                }
+
+                document.getElementById('profile-default-toggle').checked = (data.default_dashboard === 'introducer');
+                document.getElementById('profile-default-toggle').disabled = !data.can_access_introducer;
+
+                const switchBtn = document.getElementById('profile-switch-btn');
+                if (currentDashboardView === 'customer' && data.can_access_introducer) {
+                    switchBtn.innerText = "Switch to Introducer Dashboard";
+                    switchBtn.classList.remove('hidden');
+                } else if (currentDashboardView === 'introducer' && data.can_access_customer) {
+                    switchBtn.innerText = "Switch to Customer Dashboard";
+                    switchBtn.classList.remove('hidden');
+                } else {
+                    switchBtn.classList.add('hidden');
+                }
+
+                document.getElementById('profile-modal').classList.remove('hidden');
+                setProfileTab('personal');
+                lucide.createIcons();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        function closeProfileSettings() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        function setProfileTab(tabName) {
+            const tabs = ['personal', 'role', 'default'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`profile-tab-${tab}`);
+                const pane = document.getElementById(`profile-pane-${tab}`);
+                if (tab === 'role' && !profileRoleAction) {
+                    btn.classList.add('hidden');
+                    pane.classList.add('hidden');
+                    return;
+                }
+                if (tab === tabName) {
+                    btn.className = "w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm";
+                    pane.classList.remove('hidden');
+                } else {
+                    btn.className = "w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-white";
+                    pane.classList.add('hidden');
+                }
+            });
+        }
+
+        async function handleRoleActionFromProfile() {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id || !user.token) {
+                showToast("Please login again.", "error");
+                return;
+            }
+            if (!profileRoleAction) {
+                return;
+            }
+
+            const route = profileRoleAction === 'become_introducer'
+                ? `${API_BASE_URL}/customer/become-introducer/${user.id}`
+                : `${API_BASE_URL}/customer/become-customer/${user.id}`;
+            const roleBtn = document.getElementById('profile-role-action-btn');
+            const originalRoleBtnHtml = roleBtn.innerHTML;
+            roleBtn.disabled = true;
+            roleBtn.innerHTML = '<span class="inline-flex items-center gap-2"><span class="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>Processing...</span>';
+            showToast("Processing role update...", "info", 1500);
+
+            try {
+                const response = await fetch(route, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.detail || data.message || "Role update failed.");
+                }
+
+                const updatedUser = {
+                    ...user,
+                    is_introducer: data.is_introducer ?? user.is_introducer,
+                    is_customer: data.is_customer ?? user.is_customer,
+                    default_dashboard: data.default_dashboard || user.default_dashboard || 'customer',
+                    referral_code: data.referral_code || user.referral_code,
+                    token: data.token || user.token,
+                };
+                localStorage.setItem('cfc_user', JSON.stringify(updatedUser));
+                showToast(data.message || "Role setting updated.", "success");
+                closeProfileSettings();
+                loadDashboard(currentDashboardView, user.id);
+            } catch (err) {
+                showToast(err.message, "error");
+            } finally {
+                roleBtn.disabled = false;
+                roleBtn.innerHTML = originalRoleBtnHtml;
+            }
+        }
+
+        function switchDashboard(target) {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id) {
+                alert("Please login again.");
+                return;
+            }
+            loadDashboard(target, user.id);
+        }
+
+        function switchDashboardFromProfile() {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id) {
+                alert("Please login again.");
+                return;
+            }
+            const target = currentDashboardView === 'customer' ? 'introducer' : 'customer';
+            closeProfileSettings();
+            loadDashboard(target, user.id);
+        }
+
+        async function setDefaultDashboard(target) {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id || !user.token) {
+                alert("Please login again.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/customer/profile/set-default-dashboard/${user.id}?dashboard=${target}`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.detail || data.message || "Could not set default dashboard.");
+                }
+
+                const updatedUser = {
+                    ...user,
+                    default_dashboard: data.default_dashboard || target,
+                    token: data.token || user.token,
+                };
+                localStorage.setItem('cfc_user', JSON.stringify(updatedUser));
+                alert(data.message || "Default dashboard updated.");
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        function handleDefaultToggle(isIntroducerDefault) {
+            const target = isIntroducerDefault ? 'introducer' : 'customer';
+            setDefaultDashboard(target);
+        }
+
+        function setIntroducerTab(tab) {
+            const customersWrap = document.getElementById('intro-customers-wrap');
+            const leadsWrap = document.getElementById('intro-leads-wrap');
+            const customersTab = document.getElementById('intro-tab-customers');
+            const leadsTab = document.getElementById('intro-tab-leads');
+
+            if (tab === 'leads') {
+                customersWrap.classList.add('hidden');
+                leadsWrap.classList.remove('hidden');
+                customersTab.className = "bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold";
+                leadsTab.className = "bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold";
+            } else {
+                leadsWrap.classList.add('hidden');
+                customersWrap.classList.remove('hidden');
+                customersTab.className = "bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold";
+                leadsTab.className = "bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold";
+            }
+        }
+
+        async function handleAddLead(e) {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id || !user.token) {
+                alert("Please login again.");
+                return;
+            }
+
+            const payload = {
+                first_name: document.getElementById('lead-first-name').value.trim(),
+                last_name: document.getElementById('lead-last-name').value.trim(),
+                email: document.getElementById('lead-email').value.trim(),
+                phone_number: document.getElementById('lead-phone').value.trim(),
+            };
+
+            const btn = document.getElementById('lead-add-btn');
+            btn.disabled = true;
+            btn.innerText = 'Adding...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/introducer/leads/${user.id}`, {
+                    method: 'POST',
+                    headers: {
+                        ...getAuthHeaders(),
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.detail || data.message || "Failed to add lead.");
+                }
+
+                alert(data.message || "Lead added.");
+                document.getElementById('intro-add-lead-form').reset();
+                await loadDashboard('introducer', user.id);
+                setIntroducerTab('leads');
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Add Lead';
             }
         }
 

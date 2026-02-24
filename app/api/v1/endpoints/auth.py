@@ -14,8 +14,14 @@ from app.services.otp import (
     verify_otp,
 )
 from app.services.referral import generate_unique_code
-from app.services.hubspot import HubSpotError, prefill_from_contact, search_contact_by_email, upsert_contact
-from app.services.session_auth import create_session
+from app.services.hubspot import (
+    HubSpotError,
+    create_customer_with_referrer_association,
+    prefill_from_contact,
+    search_contact_by_email,
+    upsert_contact_for_role,
+)
+from app.services.session_auth import SessionUser, create_session, get_current_session_user
 
 router = APIRouter()
 
@@ -37,12 +43,20 @@ class CompleteSignupReq(BaseModel):
     ref_code: str | None = None
 
 
+def _is_email(value: str) -> bool:
+    return is_email_identifier(value)
+
+
 def _get_user_by_login_identifier(db: Session, identifier: str) -> User | None:
     return db.query(User).filter(or_(User.identifier == identifier, User.phone_number == identifier)).first()
 
 
 def _serialize_user(user: User, token: str | None = None) -> dict:
     data = {c.name: getattr(user, c.name) for c in user.__table__.columns}
+    data["can_access_customer"] = True if (user.role == "customer" or user.is_customer) else False
+    data["can_access_introducer"] = True if (user.role == "introducer" or user.is_introducer) else False
+    if not data.get("default_dashboard"):
+        data["default_dashboard"] = "introducer" if data["can_access_introducer"] and not data["can_access_customer"] else "customer"
     if token:
         data["token"] = token
     return data
@@ -113,7 +127,7 @@ def verify(req: AuthReq, db: Session = Depends(get_db)):
     user = _get_user_by_login_identifier(db, identifier)
     if not user:
         raise HTTPException(404, "User not found after OTP verification")
-    token = create_session(user.id, user.role)
+    token = create_session(user.id, user.default_dashboard or user.role)
     return _serialize_user(user, token)
 
 
@@ -142,6 +156,9 @@ def complete_signup(req: CompleteSignupReq, db: Session = Depends(get_db)):
     user = User(
         identifier=email,
         role=req.role,
+        is_customer=True if req.role == "customer" else False,
+        is_introducer=True if req.role == "introducer" else False,
+        default_dashboard="introducer" if req.role == "introducer" and req.role != "customer" else "customer",
         referral_code=new_code,
         first_name=first_name,
         last_name=last_name,
@@ -153,11 +170,51 @@ def complete_signup(req: CompleteSignupReq, db: Session = Depends(get_db)):
     if req.role == "customer" and req.ref_code:
         intro = db.query(User).filter(User.referral_code == req.ref_code).first()
         if intro:
-            new_lead = Lead(introducer_id=intro.id, customer_id=user.id)
-            db.add(new_lead)
+            existing_lead = (
+                db.query(Lead)
+                .filter(
+                    Lead.introducer_id == intro.id,
+                    Lead.customer_id == None,
+                    Lead.email == email,
+                )
+                .first()
+            )
+            if existing_lead:
+                existing_lead.customer_id = user.id
+                existing_lead.first_name = first_name
+                existing_lead.last_name = last_name
+                existing_lead.phone_number = phone
+                existing_lead.status = "converted"
+            else:
+                new_lead = Lead(
+                    introducer_id=intro.id,
+                    customer_id=user.id,
+                    first_name=first_name,
+                    last_name=last_name,
+                    email=email,
+                    phone_number=phone,
+                    status="converted",
+                )
+                db.add(new_lead)
 
     try:
-        hubspot_sync = upsert_contact(email, first_name, last_name, phone)
+        if req.role == "customer" and req.ref_code:
+            hubspot_sync = create_customer_with_referrer_association(
+                customer_email=email,
+                firstname=first_name,
+                lastname=last_name,
+                mobile=phone,
+                referral_code_used=req.ref_code,
+            )
+        else:
+            hubspot_sync = upsert_contact_for_role(
+                email=email,
+                firstname=first_name,
+                lastname=last_name,
+                mobile=phone,
+                role=req.role,
+                referral_code=new_code if req.role == "introducer" else None,
+            )
     except HubSpotError as exc:
         db.rollback()
         raise HTTPException(502, str(exc))
@@ -165,8 +222,46 @@ def complete_signup(req: CompleteSignupReq, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user)
 
-    token = create_session(user.id, user.role)
+    token = create_session(user.id, user.default_dashboard or user.role)
     user_data = _serialize_user(user, token)
-    user_data["hubspot_sync"] = hubspot_sync["status"]
+    user_data["hubspot_sync"] = hubspot_sync.get("status", "unknown")
+    if "association" in hubspot_sync:
+        user_data["hubspot_association"] = hubspot_sync["association"]
 
     return user_data
+
+
+@router.get("/profile/{uid}")
+def get_profile(
+    uid: int,
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    if current_user["user_id"] != uid:
+        raise HTTPException(403, "Forbidden")
+
+    user = db.query(User).filter(User.id == uid).first()
+    if not user:
+        raise HTTPException(404, "User not found")
+
+    hubspot_prefill = {"found": False}
+    if _is_email(user.identifier):
+        try:
+            contact = search_contact_by_email(user.identifier)
+            hubspot_prefill = prefill_from_contact(contact)
+        except HubSpotError as exc:
+            hubspot_prefill = {"found": False, "error": str(exc)}
+
+    return {
+        "id": user.id,
+        "email": user.identifier if _is_email(user.identifier) else "",
+        "local": {
+            "first_name": user.first_name or "",
+            "last_name": user.last_name or "",
+            "phone_number": user.phone_number or "",
+        },
+        "hubspot": hubspot_prefill,
+        "can_access_customer": True if (user.role == "customer" or user.is_customer) else False,
+        "can_access_introducer": True if (user.role == "introducer" or user.is_introducer) else False,
+        "default_dashboard": user.default_dashboard or "customer",
+    }

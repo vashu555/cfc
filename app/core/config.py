@@ -13,6 +13,12 @@ class Settings(BaseSettings):
     HUBSPOT_BASE_URL: str = "https://api.hubapi.com"
     HUBSPOT_ACCESS_TOKEN: str = ""
     HUBSPOT_TIMEOUT_SECONDS: int = 15
+    HUBSPOT_LIFECYCLE_PROPERTY: str = "lifecycle_stage"
+    HUBSPOT_REFERRAL_CODE_PROPERTY: str = "referral_code"
+    HUBSPOT_REFERRAL_CODE_USED_PROPERTY: str = "referral_code_used"
+    HUBSPOT_REFERRER_LABEL: str = "Referrer"
+    HUBSPOT_REVERSE_REFERRER_LABEL: str = "Referred-lead"
+    HUBSPOT_REFERRER_ASSOCIATION_TYPE_ID: int = 0
     OTP_EXPIRY_MINUTES: int = 5
     SESSION_TTL_HOURS: int = 24
     class Config: env_file = ".env"
