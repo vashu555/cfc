@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client First Capital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        
+        @keyframes fade-in {
+            from { 
+                opacity: 0; 
+                transform: translateY(10px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px); 
+            }
+            50% { 
+                transform: translateY(-10px); 
+            }
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { 
+                opacity: 1; 
+            }
+            50% { 
+                opacity: 0.7; 
+            }
+        }
+        
+        .animate-fade-in { 
+            animation: fade-in 0.8s ease-out forwards; 
+        }
+        
+        .animate-float { 
+            animation: float 6s ease-in-out infinite; 
+        }
+        
+        .animate-pulse-slow { 
+            animation: pulse-slow 3s ease-in-out infinite; 
+        }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar { 
+            width: 8px; 
+        }
+        ::-webkit-scrollbar-track { 
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb { 
+            background: #cbd5e1; 
+            border-radius: 4px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-emerald-100">
+
+    <!-- ========================================== -->
+    <!-- VIEW: LANDING PAGE -->
+    <!-- ========================================== -->
+    <div id="view-landing" class="block animate-fade-in min-h-screen">
+        <!-- Navigation -->
+        <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-5">
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-slate-900 text-white p-1.5 rounded-lg">
+                        <i data-lucide="shield" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 uppercase">
+                        CLIENT FIRST <span class="text-emerald-600">CAPITAL</span>
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#vision" class="hover:text-emerald-600 transition-colors">Vision</a>
+                    <a href="#ecosystem" class="hover:text-emerald-600 transition-colors">Ecosystem</a>
+                    <a href="#features" class="hover:text-emerald-600 transition-colors">Features</a>
+                    <button onclick="navigateTo('view-auth')" class="bg-slate-900 text-white px-5 py-2.5 rounded-full hover:bg-slate-800 transition-all shadow-lg shadow-slate-200">
+                        Get Started
+                    </button>
+                </div>
+
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-b p-6 space-y-4 absolute w-full top-[60px] z-40 shadow-lg">
+                <a href="#vision" onclick="toggleMobileMenu()" class="block font-medium">Vision</a>
+                <a href="#ecosystem" onclick="toggleMobileMenu()" class="block font-medium">Ecosystem</a>
+                <a href="#features" onclick="toggleMobileMenu()" class="block font-medium">Features</a>
+                <button onclick="toggleMobileMenu(); navigateTo('view-auth');" class="w-full bg-slate-900 text-white py-3 rounded-xl">
+                    Get Started
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-emerald-50/50 to-transparent -z-10"></div>
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 animate-fade-in">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>The Future of Wealth Creation</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-slate-900 mb-8 max-w-4xl mx-auto leading-[1.1]">
+                    Let’s Create Wealth with <span class="text-emerald-600">Client First Capital.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    More than an app. A complete wealth ecosystem integrating education, advisory, and ownership into one unified, disciplined platform.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="navigateTo('view-auth')" class="bg-emerald-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-emerald-700 transition-all shadow-xl shadow-emerald-200 flex items-center gap-2 group">
+                        Start Your Journey <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <button class="bg-white border border-slate-200 text-slate-700 px-8 py-4 rounded-full text-lg font-semibold hover:bg-slate-50 transition-all">
+                        Watch Ecosystem Demo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Four Level Model Tabs -->
+        <section id="ecosystem" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-slate-900 mb-4">Unified App Architecture</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto">One platform, four specialized interfaces designed for every stakeholder in our ecosystem.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 mb-12" id="ecosystem-tabs">
+                    <!-- Tabs rendered via JS -->
+                </div>
+
+                <div class="bg-white rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden min-h-[500px] flex flex-col md:flex-row" id="ecosystem-content">
+                    <!-- Content rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Behavioral Finance Integration -->
+        <section id="features" class="py-24 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="bg-slate-900 rounded-[3rem] p-12 md:p-20 relative text-white">
+                    <div class="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
+                        <i data-lucide="pie-chart" class="w-64 h-64"></i>
+                    </div>
+                    <div class="relative z-10 grid md:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <span class="text-emerald-400 font-bold tracking-widest uppercase text-xs mb-4 block">The Discipline Engine</span>
+                            <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">Investing is 10% Math, 90% Behavior.</h2>
+                            <div class="space-y-8">
+                                <div class="flex gap-4">
+                                    <div class="bg-emerald-500/20 p-3 rounded-2xl h-max">
+                                        <i data-lucide="target" class="w-6 h-6 text-emerald-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold mb-1 text-white">Investor Discipline Score</h4>
+                                        <p class="text-slate-400 text-sm">Gamified tracking that rewards long-term holding and systematic investment over panic trading.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="bg-emerald-500/20 p-3 rounded-2xl h-max">
+                                        <i data-lucide="globe" class="w-6 h-6 text-emerald-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold mb-1 text-white">Rational Market Alerts</h4>
+                                        <p class="text-slate-400 text-sm">During market drops, receive logic-based guidance rather than fear-based news to prevent irrational exits.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="bg-emerald-500/20 p-3 rounded-2xl h-max">
+                                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-emerald-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold mb-1 text-white">Compounding Calculator</h4>
+                                        <p class="text-slate-400 text-sm">Visualize the long-term impact of your discipline with interactive multi-decade projections.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl">
+                            <div class="mb-6">
+                                <h3 class="text-2xl font-bold mb-2 text-emerald-400 italic">"Wealth is not about having a lot of money; it's about having a lot of options."</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 w-3/4 animate-pulse-slow"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-slate-400 uppercase font-bold tracking-widest">
+                                    <span>Discipline Progress</span>
+                                    <span>75% to Goal</span>
+                                </div>
+                            </div>
+                            <div class="mt-8 grid grid-cols-2 gap-4">
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                    <p class="text-[10px] text-slate-500 uppercase font-bold mb-1">Market Sentiment</p>
+                                    <p class="text-amber-400 font-bold">FEARFUL</p>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                    <p class="text-[10px] text-slate-500 uppercase font-bold mb-1">CFC Guidance</p>
+                                    <p class="text-emerald-400 font-bold">STAY CALM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-50 pt-20 pb-10 text-slate-400 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-4 gap-12 mb-16">
+                    <div class="col-span-2">
+                        <div class="flex items-center gap-2 mb-6 cursor-pointer" onclick="window.scrollTo(0,0)">
+                            <i data-lucide="shield" class="w-8 h-8 text-emerald-600"></i>
+                            <span class="font-bold text-2xl tracking-tight text-slate-900 uppercase">
+                                CLIENT FIRST <span class="text-emerald-600">CAPITAL</span>
+                            </span>
+                        </div>
+                        <p class="max-w-sm text-slate-500 text-sm leading-relaxed">
+                            Empowering individuals through structured, disciplined wealth creation. Like Uber for drivers, we provide the platform for wealth builders to earn together.
+                        </p>
+                    </div>
+                    <div>
+                        <h5 class="text-slate-900 font-bold mb-6 text-sm uppercase tracking-widest">Platform</h5>
+                        <ul class="space-y-4 text-xs font-medium text-slate-600">
+                            <li><a href="#" class="hover:text-emerald-600 transition-colors">Customer Journey</a></li>
+                            <li><a href="#" class="hover:text-emerald-600 transition-colors">Advisor Portal</a></li>
+                            <li><a href="#" class="hover:text-emerald-600 transition-colors">Referral Partner</a></li>
+                            <!-- Admin Console Link Added Here -->
+                            <li><a href="#" onclick="loadSuperAdmin(); return false;" class="hover:text-emerald-600 transition-colors font-bold text-emerald-500">Admin Console</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-slate-900 font-bold mb-6 text-sm uppercase tracking-widest">Company</h5>
+                        <ul class="space-y-4 text-xs font-medium text-slate-600">
+                            <li><a href="#vision" class="hover:text-emerald-600 transition-colors">Vision & Mission</a></li>
+                            <li><a href="#" class="hover:text-emerald-600 transition-colors">Wealth Academy</a></li>
+                            <li><a href="#" class="hover:text-emerald-600 transition-colors">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-emerald-600 transition-colors">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-widest">
+                    <p>© 2024 Client First Capital. All rights reserved.</p>
+                    <p>Dubai, UAE | Global Wealth Community</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW: AUTHENTICATION -->
+    <!-- ========================================== -->
+    <div id="view-auth" class="hidden min-h-screen flex flex-col md:flex-row">
+        <!-- Left Branding Panel -->
+        <div class="hidden md:flex md:w-1/2 bg-slate-900 p-12 flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-emerald-900/40 to-slate-900 z-0"></div>
+            
+            <div class="relative z-10">
+                <button onclick="navigateTo('view-landing')" class="flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-12">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i> Back to Home
+                </button>
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="bg-emerald-500 text-white p-2 rounded-xl">
+                        <i data-lucide="shield" class="w-8 h-8"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-white uppercase">
+                        CLIENT FIRST <span class="text-emerald-500">CAPITAL</span>
+                    </span>
+                </div>
+                <h1 id="auth-heading" class="text-4xl font-bold text-white mb-6 leading-tight">
+                    Your journey to disciplined wealth starts here.
+                </h1>
+                <p class="text-slate-400 text-lg max-w-md">
+                    Access your personalized dashboard, track your portfolio, and leverage the power of structured investing.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="w-full md:w-1/2 flex items-center justify-center p-6 md:p-12 relative bg-slate-50">
+            <button onclick="navigateTo('view-landing')" class="md:hidden absolute top-6 left-6 flex items-center gap-2 text-slate-500 hover:text-slate-900">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-full max-w-md animate-fade-in">
+                <div class="text-center mb-6 mt-8 md:mt-0">
+                    <h2 id="auth-form-title" class="text-3xl font-bold text-slate-900 mb-2">Welcome Back</h2>
+                    <p id="auth-form-subtitle" class="text-slate-500">Enter your details to securely access your account.</p>
+                </div>
+
+                <!-- ALERT BANNER -->
+                <div id="auth-alert" class="hidden p-4 mb-6 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all">
+                    <i id="auth-alert-icon" data-lucide="info" class="w-5 h-5"></i>
+                    <span id="auth-alert-text">Alert text goes here.</span>
+                </div>
+
+                <div id="auth-hubspot-banner" class="hidden p-4 mb-6 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">
+                    Welcome back! Your data is auto-fetched from HubSpot.
+                </div>
+
+                <!-- Role Toggle -->
+                <div id="auth-role-toggle" class="flex p-1 bg-slate-100 rounded-xl mb-8">
+                    <button onclick="setAuthRole('customer')" id="tab-customer" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i> Customer
+                    </button>
+                    <button onclick="setAuthRole('introducer')" id="tab-introducer" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-500 hover:text-slate-700">
+                        <i data-lucide="users" class="w-4 h-4"></i> Introducer
+                    </button>
+                </div>
+
+                <!-- Form Step 1: Identifier -->
+                <form id="form-identifier" onsubmit="handleSendOtp(event)" class="space-y-6 block">
+                    <div class="space-y-2">
+                        <label id="auth-label-idnt" class="text-sm font-bold text-slate-700">Email or Phone</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i id="auth-icon-idnt" data-lucide="mail" class="h-5 w-5 text-slate-400"></i>
+                            </div>
+                            <input type="text" id="auth-input-idnt" required class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="customer@email.com">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-send-otp" class="w-full bg-emerald-600 text-white py-3.5 rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 flex items-center justify-center">
+                        Send OTP
+                    </button>
+
+                    <!-- Switch between Login & Sign Up -->
+                    <div class="mt-8 text-center" id="auth-mode-container">
+                        <p class="text-sm text-slate-500">
+                            <span id="auth-mode-text">Don't have an account? </span>
+                            <button type="button" onclick="toggleAuthMode()" id="auth-mode-btn" class="text-emerald-600 font-bold hover:underline">Sign up</button>
+                        </p>
+                    </div>
+                </form>
+
+                <!-- Form Step 2: OTP -->
+                <form id="form-otp" onsubmit="handleVerify(event)" class="space-y-6 hidden animate-fade-in">
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-700">One-Time Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i data-lucide="lock" class="h-5 w-5 text-slate-400"></i>
+                            </div>
+                            <input type="text" id="auth-input-otp" maxlength="6" required class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all tracking-[0.5em] font-mono text-lg text-center" placeholder="••••••">
+                        </div>
+                        <button type="button" onclick="resetAuthForm()" class="text-xs text-emerald-600 font-semibold mt-2 hover:underline">
+                            Change details?
+                        </button>
+                    </div>
+                    <button type="submit" id="btn-verify" class="w-full bg-emerald-600 text-white py-3.5 rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 flex items-center justify-center">
+                        Verify & Secure Login
+                    </button>
+                </form>
+
+                <!-- Form Step 3: Complete Profile (Signup only) -->
+                <form id="form-profile" onsubmit="handleCompleteSignup(event)" class="space-y-4 hidden animate-fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-700">First Name</label>
+                            <input type="text" id="auth-input-first-name" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="First name">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-700">Last Name</label>
+                            <input type="text" id="auth-input-last-name" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="Last name">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-700">Phone Number</label>
+                        <input type="tel" id="auth-input-phone-number" required class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="+971 50 123 4567">
+                    </div>
+
+                    <div class="space-y-2" id="auth-profile-ref-container">
+                        <label class="text-sm font-bold text-slate-700">Referral Code (Optional)</label>
+                        <input type="text" id="auth-input-ref" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="e.g. CFC-A1B2">
+                    </div>
+
+                    <button type="submit" id="btn-complete-signup" class="w-full bg-emerald-600 text-white py-3.5 rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 flex items-center justify-center">
+                        Complete Signup
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW: DASHBOARDS (Post-Login) -->
+    <!-- ========================================== -->
+    
+    <!-- Customer Dashboard -->
+    <div id="view-dash-customer" class="hidden min-h-screen bg-slate-50 p-6 md:p-12">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex justify-between items-center mb-10">
+                <h1 class="text-3xl font-bold text-slate-900" id="cust-greeting">Loading...</h1>
+                <button onclick="handleLogout()" class="text-slate-500 hover:text-red-500 font-semibold text-sm">Logout</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <!-- AUM Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-sm text-slate-500 mb-1">My AUM (Assets Under Management)</p>
+                    <p class="text-3xl font-bold text-emerald-600" id="cust-aum">--</p>
+                </div>
+                <!-- Market Update Card -->
+                <div class="bg-slate-900 p-6 rounded-2xl shadow-sm text-white">
+                    <p class="text-sm text-slate-400 mb-1">Market Update (Nifty 50)</p>
+                    <div class="flex items-center gap-4">
+                        <p class="text-3xl font-bold" id="cust-market-val">--</p>
+                        <span class="bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded text-sm font-bold" id="cust-market-change">--</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-xl font-bold mb-4">Wealth Academy</h2>
+            <div id="cust-education-list" class="grid sm:grid-cols-2 gap-4">
+                <!-- Injected Lazily via API -->
+                <p class="text-sm text-slate-500">Loading learning materials...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Introducer Dashboard -->
+    <div id="view-dash-introducer" class="hidden min-h-screen bg-slate-50 p-6 md:p-12">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex justify-between items-center mb-10">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-900">Partner Portal</h1>
+                    <div class="flex items-center gap-3 mt-1">
+                        <p class="text-slate-500">Referral Code: <span id="intro-ref-code" class="font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded">--</span></p>
+                        <button onclick="copyReferralLink()" class="text-xs bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1 font-semibold">
+                            <i data-lucide="copy" class="w-3 h-3"></i> Copy Link
+                        </button>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" class="text-slate-500 hover:text-red-500 font-semibold text-sm">Logout</button>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-sm text-slate-500">Total Leads</p>
+                    <p class="text-2xl font-bold" id="intro-stat-total">--</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-sm text-slate-500">Converted</p>
+                    <p class="text-2xl font-bold text-emerald-600" id="intro-stat-conv">--</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <p class="text-sm text-slate-500">Comm. Rate</p>
+                    <p class="text-2xl font-bold text-blue-600" id="intro-stat-rate">--</p>
+                </div>
+                <div class="bg-indigo-600 p-6 rounded-2xl shadow-sm text-white">
+                    <p class="text-indigo-200 text-sm">Earnings</p>
+                    <p class="text-2xl font-bold" id="intro-stat-earn">--</p>
+                </div>
+            </div>
+
+            <h2 class="text-xl font-bold mb-4">Recent Leads</h2>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500">
+                        <tr>
+                            <th class="p-4 font-medium">Lead ID</th>
+                            <th class="p-4 font-medium">Status</th>
+                            <th class="p-4 font-medium">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="intro-lead-list" class="divide-y divide-slate-100">
+                        <!-- Injected via API -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW: SUPERADMIN GOD-MODE -->
+    <!-- ========================================== -->
+    <div id="view-dash-superadmin" class="hidden min-h-screen bg-slate-900 text-white p-6 md:p-12 font-sans">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-red-500/20 text-red-400 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-3">
+                        <i data-lucide="shield-alert" class="w-4 h-4"></i> Admin Mode
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-white">SuperAdmin Control Panel</h1>
+                    <p class="text-slate-400 mt-2">Manage the financial truth of the entire ecosystem.</p>
+                </div>
+                <button onclick="navigateTo('view-landing')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-2.5 rounded-xl transition-colors font-semibold flex items-center gap-2">
+                    <i data-lucide="home" class="w-4 h-4"></i> Exit to Site
+                </button>
+            </div>
+
+            <div id="sa-loading" class="text-center py-20 text-slate-400 animate-pulse">
+                <p>Establishing secure connection to SuperAdmin API...</p>
+            </div>
+
+            <div id="sa-content" class="hidden space-y-12">
+                <!-- Introducers Section -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i data-lucide="users" class="text-indigo-400"></i> Partner Network (Introducers)
+                    </h2>
+                    <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-900/50 text-slate-400">
+                                <tr>
+                                    <th class="p-4 font-semibold">User ID</th>
+                                    <th class="p-4 font-semibold">Identifier</th>
+                                    <th class="p-4 font-semibold">Referral Code</th>
+                                    <th class="p-4 font-semibold">Current Rate (%)</th>
+                                    <th class="p-4 font-semibold">SuperAdmin Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sa-table-introducers" class="divide-y divide-slate-700">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Customers Section -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i data-lucide="trending-up" class="text-emerald-400"></i> Customer Investors
+                    </h2>
+                    <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-x-auto">
+                        <table class="w-full text-left text-sm whitespace-nowrap">
+                            <thead class="bg-slate-900/50 text-slate-400">
+                                <tr>
+                                    <th class="p-4 font-semibold">User ID</th>
+                                    <th class="p-4 font-semibold">Identifier</th>
+                                    <th class="p-4 font-semibold">AUM (₹)</th>
+                                    <th class="p-4 font-semibold">Status</th>
+                                    <th class="p-4 font-semibold">SuperAdmin Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sa-table-customers" class="divide-y divide-slate-700">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC (Vanilla JS) -->
+    <!-- ========================================== -->
+    <script>
+        const API_BASE_URL = ''+window.location.origin+''; // Real Backend
+        let currentAuthRole = 'customer'; // 'customer' | 'introducer'
+        let currentAuthMode = 'login';    // 'login' | 'signup'
+        let currentIdentifier = '';
+        let verifiedSignupEmail = '';
+        let hubspotPrefill = null;
+
+        const rolesData = {
+            introducer: { 
+                title: "Introducer", 
+                subtitle: "Referral Partner", 
+                icon: "users", 
+                color: "from-blue-500 to-indigo-600", 
+                features: [
+                    "Unique referral link generation", 
+                    "Dashboard to track referred leads", 
+                    "AUM generated tracking", 
+                    "Commission & payout history", 
+                    "Weekly/monthly auto-share wealth content"
+                ] 
+            },
+            advisor: { 
+                title: "Advisor", 
+                subtitle: "Relationship Management", 
+                icon: "briefcase", 
+                color: "from-emerald-500 to-teal-600", 
+                features: [
+                    "AI-powered portfolio explanations", 
+                    "Risk profiling & mismatch alerts", 
+                    "Lead allocation & meeting scheduler", 
+                    "Revenue & incentive visibility", 
+                    "Compliance checklist & audit trail"
+                ] 
+            },
+            customer: { 
+                title: "Customer", 
+                subtitle: "Investor Journey", 
+                icon: "trending-up", 
+                color: "from-amber-500 to-orange-600", 
+                features: [
+                    "Digital onboarding with Emirates ID", 
+                    "Goal planning calculator", 
+                    "Premium, uncluttered dashboard", 
+                    "Investor Discipline Score tracking", 
+                    "Market panic alerts with rational guidance"
+                ] 
+            },
+            investor: { 
+                title: "Investor", 
+                subtitle: "Business Partner", 
+                icon: "target", 
+                color: "from-purple-500 to-violet-600", 
+                features: [
+                    "Company valuation updates", 
+                    "Quarterly & annual reports access", 
+                    "Board updates & AGM invitations", 
+                    "Exit mechanism transparency", 
+                    "Direct participation in CFC growth"
+                ] 
+            }
+        };
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderEcosystemTabs('customer');
+            lucide.createIcons();
+            
+            const user = JSON.parse(localStorage.getItem('cfc_user'));
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = urlParams.get('ref');
+
+            if (user) {
+                // If they are already logged in, go straight to their dashboard
+                loadDashboard(user.role, user.id);
+            } else if (refCode) {
+                // Auto-route to Customer Signup if ?ref= is present in URL
+                navigateTo('view-auth');
+                setAuthRole('customer');
+                setAuthMode('signup');
+                
+                // Pre-fill and lock the referral input field
+                const refInput = document.getElementById('auth-input-ref');
+                refInput.value = refCode;
+                refInput.setAttribute('readonly', 'true');
+                refInput.classList.remove('bg-white');
+                refInput.classList.add('bg-slate-100', 'text-slate-500', 'cursor-not-allowed', 'border-slate-300');
+                
+                // Show a welcome alert
+                showAlert(`Referral code ${refCode} applied automatically!`, 'info');
+            }
+        });
+
+        // --- UI UTILS ---
+        function navigateTo(viewId) {
+            const views = [
+                'view-landing', 
+                'view-auth', 
+                'view-dash-customer', 
+                'view-dash-introducer',
+                'view-dash-superadmin'
+            ];
+            
+            views.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                document.getElementById(id).classList.remove('block');
+            });
+            
+            document.getElementById(viewId).classList.remove('hidden');
+            document.getElementById(viewId).classList.add('block');
+            window.scrollTo(0,0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        function renderEcosystemTabs(activeKey) {
+            const tabsContainer = document.getElementById('ecosystem-tabs');
+            const contentContainer = document.getElementById('ecosystem-content');
+            
+            tabsContainer.innerHTML = Object.entries(rolesData).map(([key, role]) => {
+                const isActive = activeKey === key;
+                const baseClasses = "flex items-center gap-3 px-6 py-3 rounded-2xl transition-all font-semibold";
+                const activeClasses = isActive ? "bg-slate-900 text-white shadow-xl scale-105" : "bg-white text-slate-500 hover:bg-slate-100 shadow-sm";
+                
+                return `
+                    <button onclick="renderEcosystemTabs('${key}')" class="${baseClasses} ${activeClasses}">
+                        <i data-lucide="${role.icon}" class="w-5 h-5"></i>
+                        <span>${role.title}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const activeRole = rolesData[activeKey];
+            
+            const featuresHtml = activeRole.features.map(f => {
+                return `
+                    <li class="flex items-start gap-4 group">
+                        <div class="mt-1 p-0.5 rounded-full bg-slate-100 text-slate-400 group-hover:bg-emerald-100 group-hover:text-emerald-600 transition-colors">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-slate-700 font-medium text-lg">${f}</span>
+                    </li>
+                `;
+            }).join('');
+
+            contentContainer.innerHTML = `
+                <div class="md:w-1/2 p-12 bg-gradient-to-br ${activeRole.color} text-white flex flex-col justify-center transition-colors duration-500">
+                    <div class="bg-white/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-md">
+                        <i data-lucide="${activeRole.icon}" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-4xl font-bold mb-2">${activeRole.title} Interface</h3>
+                    <p class="text-white/80 text-xl mb-8 font-medium">Role: ${activeRole.subtitle}</p>
+                    <p class="text-white/70 leading-relaxed max-w-md">Access specialized tools tailored for your journey within the Client First Capital ecosystem.</p>
+                </div>
+                <div class="md:w-1/2 p-12 flex flex-col justify-center bg-white">
+                    <h4 class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-6">Key Capabilities</h4>
+                    <ul class="space-y-6">
+                        ${featuresHtml}
+                    </ul>
+                    <button onclick="setAuthRole('${activeKey === 'introducer' ? 'introducer' : 'customer'}'); navigateTo('view-auth');" class="mt-12 w-full md:w-max px-8 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors shadow-lg shadow-slate-200">
+                        Explore ${activeRole.title} Tools
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // --- AUTH ---
+        function showAlert(msg, type = 'error') {
+            const alertBox = document.getElementById('auth-alert');
+            const alertText = document.getElementById('auth-alert-text');
+            const alertIcon = document.getElementById('auth-alert-icon');
+            
+            alertText.innerText = msg;
+            
+            if (type === 'error') {
+                alertBox.className = "p-4 mb-6 rounded-xl text-sm font-semibold flex items-center gap-3 transition-all bg-red-100 text-red-700 border border-red-200 block animate-fade-in";
+                alertIcon.setAttribute('data-lucide', 'alert-circle');
+            } else {
+                alertBox.className = "p-4 mb-6 rounded-xl text-sm font-semibold flex items-center gap-3 transition-all bg-blue-100 text-blue-700 border border-blue-200 block animate-fade-in";
+                alertIcon.setAttribute('data-lucide', 'info');
+            }
+            
+            lucide.createIcons();
+        }
+
+        function hideAlert() { 
+            document.getElementById('auth-alert').classList.add('hidden'); 
+        }
+
+        function getAuthHeaders() {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            const headers = {};
+            if (user.token) {
+                headers['Authorization'] = `Bearer ${user.token}`;
+            }
+            return headers;
+        }
+
+        function hideHubspotBanner() {
+            document.getElementById('auth-hubspot-banner').classList.add('hidden');
+        }
+
+        function applyHubspotPrefill(prefill) {
+            hubspotPrefill = prefill || null;
+            if (prefill && prefill.found) {
+                document.getElementById('auth-hubspot-banner').classList.remove('hidden');
+                document.getElementById('auth-input-first-name').value = prefill.first_name || '';
+                document.getElementById('auth-input-last-name').value = prefill.last_name || '';
+                document.getElementById('auth-input-phone-number').value = prefill.phone_number || '';
+            } else {
+                hideHubspotBanner();
+            }
+        }
+
+        function toggleAuthMode() { 
+            if (currentAuthMode === 'login') {
+                setAuthMode('signup');
+            } else {
+                setAuthMode('login');
+            }
+            hideAlert(); 
+        }
+
+        function setAuthMode(mode) {
+            currentAuthMode = mode;
+            const titleEl = document.getElementById('auth-form-title');
+            const subtitleEl = document.getElementById('auth-form-subtitle');
+            const modeTextEl = document.getElementById('auth-mode-text');
+            const modeBtnEl = document.getElementById('auth-mode-btn');
+            
+            if (mode === 'login') {
+                titleEl.innerText = "Welcome Back";
+                subtitleEl.innerText = "Enter your details to securely access your account.";
+                modeTextEl.innerText = "Don't have an account? ";
+                modeBtnEl.innerText = "Sign up";
+            } else {
+                titleEl.innerText = "Create Account";
+                subtitleEl.innerText = "Verify your email first, then complete your profile.";
+                modeTextEl.innerText = "Already have an account? ";
+                modeBtnEl.innerText = "Log in";
+            }
+
+            updateIdentifierInputMode();
+        }
+
+        function updateIdentifierInputMode() {
+            const authLabelIdnt = document.getElementById('auth-label-idnt');
+            const authInputIdnt = document.getElementById('auth-input-idnt');
+            const authIconIdnt = document.getElementById('auth-icon-idnt');
+
+            if (currentAuthMode === 'signup') {
+                authLabelIdnt.innerText = "Email";
+                authInputIdnt.placeholder = currentAuthRole === 'introducer' ? "partner@email.com" : "customer@email.com";
+                authInputIdnt.type = "email";
+                authIconIdnt.setAttribute('data-lucide', 'mail');
+            } else {
+                authLabelIdnt.innerText = "Email or Phone";
+                authInputIdnt.placeholder = currentAuthRole === 'introducer' ? "partner@email.com or +971..." : "customer@email.com or +971...";
+                authInputIdnt.type = "text";
+                authIconIdnt.setAttribute('data-lucide', 'mail');
+            }
+
+            const profileRefContainer = document.getElementById('auth-profile-ref-container');
+            if (currentAuthRole === 'customer') {
+                profileRefContainer.classList.remove('hidden');
+            } else {
+                profileRefContainer.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function setAuthRole(role) {
+            currentAuthRole = role;
+            resetAuthForm();
+            hideAlert();
+            
+            const customerTab = document.getElementById('tab-customer');
+            const introducerTab = document.getElementById('tab-introducer');
+            const authHeading = document.getElementById('auth-heading');
+            
+            const activeClass = "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm";
+            const inactiveClass = "flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-500 hover:text-slate-700";
+            
+            if (role === 'customer') {
+                customerTab.className = activeClass;
+                introducerTab.className = inactiveClass;
+                authHeading.innerText = "Your journey to disciplined wealth starts here.";
+            } else {
+                customerTab.className = inactiveClass;
+                introducerTab.className = activeClass;
+                authHeading.innerText = "Partner with us to build a wealthier community.";
+            }
+            updateIdentifierInputMode();
+        }
+
+        function resetAuthForm() {
+            document.getElementById('form-identifier').classList.remove('hidden');
+            document.getElementById('form-otp').classList.add('hidden');
+            document.getElementById('form-profile').classList.add('hidden');
+            document.getElementById('auth-role-toggle').classList.remove('hidden');
+            document.getElementById('auth-mode-container').classList.remove('hidden');
+            document.getElementById('auth-input-otp').value = '';
+            document.getElementById('auth-input-first-name').value = '';
+            document.getElementById('auth-input-last-name').value = '';
+            document.getElementById('auth-input-phone-number').value = '';
+            setAuthMode(currentAuthMode);
+            currentIdentifier = '';
+            verifiedSignupEmail = '';
+            hubspotPrefill = null;
+            hideHubspotBanner();
+        }
+
+        async function handleSendOtp(e) {
+            e.preventDefault();
+            const input = document.getElementById('auth-input-idnt').value.trim();
+            if(!input) return;
+            
+            // --- Format Validation Logic ---
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^\+?[0-9\s\-()]{7,15}$/; 
+
+            const isEmail = emailRegex.test(input);
+            const isPhone = phoneRegex.test(input);
+
+            if (currentAuthMode === 'signup') {
+                if (!isEmail) {
+                    showAlert("Signup requires a valid email address.", "error");
+                    return;
+                }
+            } else {
+                if (!isEmail && !isPhone) {
+                    showAlert("Please enter a valid email address or phone number.", "error");
+                    return;
+                }
+            }
+            
+            currentIdentifier = input;
+            
+            const btn = document.getElementById('btn-send-otp');
+            btn.innerHTML = '<div class="w-6 h-6 border-2 border-transparent border-t-white rounded-full animate-spin"></div>';
+            btn.disabled = true;
+            hideAlert();
+
+            try {
+                const payload = { 
+                    idnt: currentIdentifier, 
+                    role: currentAuthRole, 
+                    action: currentAuthMode 
+                };
+
+                const response = await fetch(`${API_BASE_URL}/auth/send-otp`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json' 
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if(!response.ok) {
+                    const status = response.status;
+                    const err = await response.json().catch(() => ({}));
+                    const errMsg = (err.detail || err.message || "").toLowerCase();
+
+                    // Logic: Tried to Sign Up, but already exists
+                    if (currentAuthMode === 'signup' && (status === 409 || errMsg.includes('already') || errMsg.includes('exist'))) {
+                        setAuthMode('login'); 
+                        showAlert(`Looks like you're already registered as an ${currentAuthRole}! Please log in instead.`, "info");
+                        return;
+                    }
+                    
+                    // Logic: Tried to Log In, but does not exist
+                    if (currentAuthMode === 'login' && (status === 404 || errMsg.includes('not found') || errMsg.includes('not registered'))) {
+                        setAuthMode('signup');
+                        showAlert(`We couldn't find an ${currentAuthRole} account for those details. Let's get you signed up!`, "info");
+                        return;
+                    }
+                    
+                    throw new Error(err.detail || err.message || "Failed to process request.");
+                }
+                const sendOtpData = await response.json().catch(() => ({}));
+
+                // UI Transition on Success
+                document.getElementById('form-identifier').classList.add('hidden');
+                document.getElementById('auth-role-toggle').classList.add('hidden');
+                document.getElementById('auth-mode-container').classList.add('hidden');
+                document.getElementById('form-otp').classList.remove('hidden');
+                
+                document.getElementById('auth-form-title').innerText = "Check your device";
+                if (sendOtpData.channel === 'email') {
+                    document.getElementById('auth-form-subtitle').innerText = `We sent a verification code to ${currentIdentifier} via email.`;
+                } else {
+                    document.getElementById('auth-form-subtitle').innerText = `OTP was generated for ${currentIdentifier}. Check backend console for phone OTP.`;
+                }
+
+            } catch (error) {
+                if (error.message === 'Failed to fetch') {
+                    showAlert('Cannot connect to backend server. Is it running?', "error");
+                } else {
+                    showAlert(error.message, "error");
+                }
+            } finally {
+                btn.innerHTML = 'Send OTP';
+                btn.disabled = false;
+            }
+        }
+
+        async function handleVerify(e) {
+            e.preventDefault();
+            const otp = document.getElementById('auth-input-otp').value;
+            
+            const btn = document.getElementById('btn-verify');
+            btn.innerHTML = '<div class="w-6 h-6 border-2 border-transparent border-t-white rounded-full animate-spin"></div>';
+            btn.disabled = true;
+            hideAlert();
+
+            try {
+                const payload = { 
+                    idnt: currentIdentifier, 
+                    otp: otp, 
+                    role: currentAuthRole, 
+                    action: currentAuthMode 
+                };
+
+                const response = await fetch(`${API_BASE_URL}/auth/verify`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json' 
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                if(!response.ok) {
+                    const err = await response.json().catch(() => ({}));
+                    throw new Error(err.detail || err.message || "Incorrect OTP or network error.");
+                }
+                
+                const responseData = await response.json();
+                console.log("Backend Verify Response:", responseData);
+
+                if (currentAuthMode === 'signup' && responseData.requires_profile) {
+                    verifiedSignupEmail = responseData.verified_email || currentIdentifier;
+                    document.getElementById('form-otp').classList.add('hidden');
+                    document.getElementById('form-profile').classList.remove('hidden');
+                    document.getElementById('auth-form-title').innerText = "Complete your profile";
+                    document.getElementById('auth-form-subtitle').innerText = `Email verified for ${verifiedSignupEmail}. Fill details to finish signup.`;
+                    applyHubspotPrefill(responseData.hubspot_prefill || null);
+                    return;
+                }
+                
+                // --- FIX: Add Fallbacks for Backend Response ---
+                // If backend forgets to return role, use the one they selected. Ensure lowercase.
+                const userRole = (responseData.role || currentAuthRole).toLowerCase(); 
+                // If backend forgets to return ID, default to 1 to prevent immediate crashing
+                const userId = responseData.id || responseData.user_id || 1; 
+                
+                const userToStore = {
+                    ...responseData,
+                    role: userRole,
+                    id: userId
+                };
+                
+                localStorage.setItem('cfc_user', JSON.stringify(userToStore));
+                loadDashboard(userRole, userId);
+
+            } catch (error) {
+                if (error.message === 'Failed to fetch') {
+                    showAlert('Cannot connect to backend server. Is it running?', "error");
+                } else {
+                    showAlert(`Verification Failed: ${error.message}`, "error");
+                }
+            } finally {
+                btn.innerHTML = 'Verify & Secure Login';
+                btn.disabled = false;
+            }
+        }
+
+        async function handleCompleteSignup(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('auth-input-first-name').value.trim();
+            const lastName = document.getElementById('auth-input-last-name').value.trim();
+            const phoneNumber = document.getElementById('auth-input-phone-number').value.trim();
+            const refCode = document.getElementById('auth-input-ref').value.trim();
+
+            if (!verifiedSignupEmail) {
+                showAlert("Email verification expired. Please verify OTP again.", "error");
+                resetAuthForm();
+                return;
+            }
+
+            const phoneRegex = /^\+?[0-9\s\-()]{7,15}$/;
+            if (!phoneRegex.test(phoneNumber)) {
+                showAlert("Please enter a valid phone number.", "error");
+                return;
+            }
+
+            const btn = document.getElementById('btn-complete-signup');
+            btn.innerHTML = '<div class="w-6 h-6 border-2 border-transparent border-t-white rounded-full animate-spin"></div>';
+            btn.disabled = true;
+            hideAlert();
+
+            try {
+                const payload = {
+                    email: verifiedSignupEmail,
+                    role: currentAuthRole,
+                    first_name: firstName,
+                    last_name: lastName,
+                    phone_number: phoneNumber,
+                };
+
+                if (currentAuthRole === 'customer' && refCode) {
+                    payload.ref_code = refCode;
+                }
+
+                const response = await fetch(`${API_BASE_URL}/auth/complete-signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const err = await response.json().catch(() => ({}));
+                    throw new Error(err.detail || err.message || "Failed to complete signup.");
+                }
+
+                const userData = await response.json();
+                const userRole = (userData.role || currentAuthRole).toLowerCase();
+                const userId = userData.id || userData.user_id;
+
+                localStorage.setItem('cfc_user', JSON.stringify({
+                    ...userData,
+                    role: userRole,
+                    id: userId
+                }));
+
+                loadDashboard(userRole, userId);
+            } catch (error) {
+                showAlert(`Signup Failed: ${error.message}`, "error");
+            } finally {
+                btn.innerHTML = 'Complete Signup';
+                btn.disabled = false;
+            }
+        }
+
+        // --- DASHBOARDS ---
+        async function loadDashboard(role, userId) {
+            
+            if (role === 'customer') {
+                navigateTo('view-dash-customer');
+                try {
+                    const dashRes = await fetch(`${API_BASE_URL}/customer/dashboard/${userId}`, {
+                        headers: getAuthHeaders()
+                    });
+                    if(!dashRes.ok) {
+                        throw new Error("Failed to fetch customer data");
+                    }
+                    const dashData = await dashRes.json();
+                    
+                    document.getElementById('cust-greeting').innerText = dashData.greeting || "Welcome";
+                    document.getElementById('cust-aum').innerText = '₹' + (dashData.my_aum || 0).toLocaleString();
+                    document.getElementById('cust-market-val').innerText = dashData.market_update?.nifty_50 || "--";
+                    document.getElementById('cust-market-change').innerText = dashData.market_update?.status || "--";
+                } catch (err) { 
+                    console.error(err);
+                    alert("Backend Error: Could not load customer dashboard.");
+                    return; 
+                }
+
+                document.getElementById('cust-education-list').innerHTML = `
+                    <p class="text-sm text-emerald-600 animate-pulse col-span-2">Loading Academy content...</p>
+                `;
+                
+                fetch(`${API_BASE_URL}/customer/education`)
+                    .then(res => {
+                        if(!res.ok) {
+                            throw new Error("Failed to fetch education");
+                        }
+                        return res.json();
+                    })
+                    .then(eduData => {
+                        const eduHtml = eduData.map(item => {
+                            const iconName = item.type === 'Video' ? 'play-circle' : 'file-text';
+                            return `
+                                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between hover:border-emerald-200 cursor-pointer transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-emerald-50 text-emerald-600 p-2 rounded-lg">
+                                            <i data-lucide="${iconName}" class="w-5 h-5"></i>
+                                        </div>
+                                        <span class="font-semibold text-slate-800">${item.title}</span>
+                                    </div>
+                                    <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">${item.type}</span>
+                                </div>
+                            `;
+                        }).join('');
+                        
+                        document.getElementById('cust-education-list').innerHTML = eduHtml;
+                        lucide.createIcons();
+                    })
+                    .catch(err => {
+                        console.error("Education load error:", err);
+                        document.getElementById('cust-education-list').innerHTML = `
+                            <p class="text-sm text-red-500 col-span-2">Could not load Wealth Academy at this time.</p>
+                        `;
+                    });
+
+            } 
+            else if (role === 'introducer') {
+                navigateTo('view-dash-introducer');
+                try {
+                    const [dashRes, leadsRes] = await Promise.all([
+                        fetch(`${API_BASE_URL}/introducer/dashboard/${userId}`, {
+                            headers: getAuthHeaders()
+                        }),
+                        fetch(`${API_BASE_URL}/introducer/leads/${userId}`, {
+                            headers: getAuthHeaders()
+                        })
+                    ]);
+                    
+                    if(!dashRes.ok || !leadsRes.ok) {
+                        throw new Error("Failed to fetch introducer data");
+                    }
+                    
+                    const dashData = await dashRes.json();
+                    const leadsData = await leadsRes.json();
+                    
+                    document.getElementById('intro-ref-code').innerText = dashData.code;
+                    document.getElementById('intro-stat-total').innerText = dashData.stats?.total_referred || 0;
+                    document.getElementById('intro-stat-conv').innerText = dashData.stats?.total_converted || 0;
+                    document.getElementById('intro-stat-rate').innerText = dashData.stats?.rate || "0%";
+                    document.getElementById('intro-stat-earn').innerText = '₹' + (dashData.stats?.earnings || 0).toLocaleString();
+                    
+                    const leadsHtml = leadsData.map(lead => {
+                        const statusClass = lead.status === 'converted' 
+                            ? 'bg-emerald-100 text-emerald-700' 
+                            : 'bg-amber-100 text-amber-700';
+                            
+                        return `
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-4 font-mono text-slate-600">${lead.id}</td>
+                                <td class="p-4">
+                                    <span class="px-2 py-1 rounded text-xs font-bold uppercase tracking-wider ${statusClass}">
+                                        ${lead.status}
+                                    </span>
+                                </td>
+                                <td class="p-4 text-slate-500">${lead.date}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                    
+                    document.getElementById('intro-lead-list').innerHTML = leadsHtml;
+
+                } catch (err) { 
+                    console.error(err);
+                    alert("Backend Error: Could not load introducer dashboard.");
+                }
+            }
+            else {
+                alert(`Error: Unknown role '${role}' returned from backend.`);
+                navigateTo('view-landing');
+            }
+        }
+
+        // --- NEW COPY LINK FEATURE ---
+        function copyReferralLink() {
+            const code = document.getElementById('intro-ref-code').innerText;
+            if (!code || code === '--') return;
+            
+            // Construct a shareable link using the current origin and adding ?ref=CODE
+            const shareableLink = `${window.location.origin}?ref=${code}`;
+            
+            // Use an iframe-safe fallback method to copy text to clipboard
+            const textArea = document.createElement("textarea");
+            textArea.value = shareableLink;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                alert("Referral link copied to clipboard!\n\n" + shareableLink);
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('cfc_user');
+            navigateTo('view-landing');
+            resetAuthForm();
+        }
+
+        // ==========================================
+        // SUPERADMIN GOD-MODE LOGIC
+        // ==========================================
+
+        async function loadSuperAdmin() {
+            navigateTo('view-dash-superadmin');
+            document.getElementById('sa-loading').classList.remove('hidden');
+            document.getElementById('sa-content').classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/superadmin/all-users`);
+                if (!response.ok) {
+                    throw new Error("Failed to fetch God View. Ensure backend allows /superadmin path.");
+                }
+                const data = await response.json();
+                
+                renderSuperAdminData(data);
+                
+                document.getElementById('sa-loading').classList.add('hidden');
+                document.getElementById('sa-content').classList.remove('hidden');
+                lucide.createIcons();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('sa-loading').innerHTML = `
+                    <p class="text-red-400 font-bold mb-2">Connection Failed</p>
+                    <p class="text-slate-500 text-sm">${err.message}</p>
+                    <button onclick="navigateTo('view-landing')" class="mt-4 text-indigo-400 hover:text-indigo-300 underline text-sm">Return Home</button>
+                `;
+            }
+        }
+
+        function renderSuperAdminData(data) {
+            const introsHtml = (data.introducers || []).map(user => {
+                const rate = user.rate !== undefined ? user.rate : (user.current_rate || 0);
+                const code = user.code || user.referral_code || 'N/A';
+                
+                return `
+                    <tr class="hover:bg-slate-800/50 transition-colors group">
+                        <td class="p-4 font-mono text-slate-300">#${user.id}</td>
+                        <td class="p-4 text-slate-300">${user.identifier}</td>
+                        <td class="p-4"><span class="bg-indigo-500/20 text-indigo-300 px-2 py-1 rounded font-mono text-xs">${code}</span></td>
+                        <td class="p-4 text-emerald-400 font-bold">${rate}%</td>
+                        <td class="p-4">
+                            <button onclick="updateCommission(${user.id}, ${rate})" class="bg-slate-700 hover:bg-indigo-600 text-white px-3 py-1.5 rounded text-xs font-semibold transition-colors">
+                                Edit Rate
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-500">No introducers found</td></tr>';
+
+            const custsHtml = (data.customers || []).map(user => {
+                const currentStatus = user.status || 'registered'; // Fallback if missing from backend
+                const statusColor = currentStatus === 'converted' ? 'text-emerald-400 bg-emerald-500/20' : 'text-amber-400 bg-amber-500/20';
+                
+                let convertBtn = '';
+                if (user.can_convert === true) {
+                    convertBtn = `<button onclick="convertLead(${user.id})" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded text-xs font-semibold transition-colors mr-2">Approve/Convert</button>`;
+                } else {
+                    convertBtn = `<button disabled class="bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700 px-3 py-1.5 rounded text-xs font-semibold mr-2">Already Converted</button>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-800/50 transition-colors group">
+                        <td class="p-4 font-mono text-slate-300">#${user.id}</td>
+                        <td class="p-4 text-slate-300">${user.identifier}</td>
+                        <td class="p-4 text-white font-bold">₹${(user.aum || 0).toLocaleString()}</td>
+                        <td class="p-4">
+                            <span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest ${statusColor}">
+                                ${currentStatus}
+                            </span>
+                        </td>
+                        <td class="p-4 flex items-center">
+                            ${convertBtn}
+                            <button onclick="updateAUM(${user.id}, ${user.aum || 0})" class="bg-slate-700 hover:bg-emerald-600 text-white px-3 py-1.5 rounded text-xs font-semibold transition-colors">
+                                Edit AUM
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-500">No customers found</td></tr>';
+
+            document.getElementById('sa-table-introducers').innerHTML = introsHtml;
+            document.getElementById('sa-table-customers').innerHTML = custsHtml;
+        }
+
+        async function updateCommission(uid, currentRate) {
+            const newRateStr = prompt(`Enter new commission rate (%) for Introducer #${uid}:`, currentRate);
+            if (newRateStr === null || newRateStr.trim() === '') return;
+            
+            const newRate = parseFloat(newRateStr);
+            if (isNaN(newRate)) return alert("Invalid rate number.");
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/superadmin/set-user-commission/${uid}?rate=${newRate}`, {
+                    method: 'POST'
+                });
+                if (!response.ok) throw new Error("Failed to update commission.");
+                alert(`Successfully updated commission rate to ${newRate}%`);
+                loadSuperAdmin(); // Refresh data
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        }
+
+        async function updateAUM(uid, currentAum) {
+            const newAumStr = prompt(`Enter new AUM balance (₹) for Customer #${uid}:`, currentAum || 0);
+            if (newAumStr === null || newAumStr.trim() === '') return;
+            
+            const newAum = parseFloat(newAumStr);
+            if (isNaN(newAum)) return alert("Invalid AUM amount.");
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/superadmin/update-customer-aum/${uid}?aum_value=${newAum}`, {
+                    method: 'POST'
+                });
+                if (!response.ok) throw new Error("Failed to update AUM.");
+                alert(`Successfully updated AUM to ₹${newAum.toLocaleString()}`);
+                loadSuperAdmin(); // Refresh data
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        }
+
+        async function convertLead(uid) {
+            if (!confirm(`Are you sure you want to officially convert Lead #${uid}? This will trigger commission calculations.`)) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/superadmin/convert-lead/${uid}`, {
+                    method: 'POST'
+                });
+                if (!response.ok) throw new Error("Failed to convert lead.");
+                alert(`Lead #${uid} successfully converted!`);
+                loadSuperAdmin(); // Refresh data
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        }
+    </script>
+</body>
+</html>
