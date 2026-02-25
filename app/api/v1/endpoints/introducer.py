@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.models.user import User, Lead
 from app.services.session_auth import SessionUser, get_current_session_user
-from app.services.hubspot import HubSpotError, create_or_update_lead_with_referrer_association
+from app.services.hubspot import HubSpotError, backout_lead_referral, create_or_update_lead_with_referrer_association
 
 router = APIRouter()
 
@@ -18,6 +18,11 @@ class LeadCreateReq(BaseModel):
     last_name: str
     email: str
     phone_number: str
+    remarks: str | None = None
+
+
+class LeadRemarksUpdateReq(BaseModel):
+    remarks: str | None = None
 
 @router.get("/dashboard/{uid}")
 def get_introducer_dashboard(
@@ -53,6 +58,22 @@ def get_introducer_dashboard(
         }
     }
 
+
+@router.get("/dashboard/me")
+def get_introducer_dashboard_me(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_introducer_dashboard(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
+@router.get("/me/dashboard")
+def get_introducer_dashboard_me_v2(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_introducer_dashboard(uid=current_user["user_id"], db=db, current_user=current_user)
+
 @router.get("/leads/{uid}")
 def get_introducer_leads(
     uid: int,
@@ -78,10 +99,27 @@ def get_introducer_leads(
             "last_name": l.last_name or "",
             "email": l.email or "",
             "phone_number": l.phone_number or "",
+            "remarks": l.remarks or "",
             "status": l.status,
             "date": l.date.strftime("%Y-%m-%d")
         } for l in leads
     ]
+
+
+@router.get("/leads/me")
+def get_introducer_leads_me(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_introducer_leads(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
+@router.get("/me/leads")
+def get_introducer_leads_me_v2(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_introducer_leads(uid=current_user["user_id"], db=db, current_user=current_user)
 
 
 @router.post("/leads/{uid}")
@@ -114,6 +152,7 @@ def add_lead(
             last_name=req.last_name.strip(),
             email=req.email.strip().lower(),
             phone_number=req.phone_number.strip(),
+            remarks=(req.remarks or "").strip(),
             status="registered",
         )
         db.add(lead)
@@ -121,6 +160,7 @@ def add_lead(
         lead.first_name = req.first_name.strip()
         lead.last_name = req.last_name.strip()
         lead.phone_number = req.phone_number.strip()
+        lead.remarks = (req.remarks or "").strip()
 
     db.commit()
     db.refresh(lead)
@@ -133,6 +173,7 @@ def add_lead(
             lastname=lead.last_name or "",
             mobile=lead.phone_number or "",
             referral_code_used=u.referral_code,
+            remarks=lead.remarks or "",
         )
     except HubSpotError as exc:
         return {
@@ -144,8 +185,118 @@ def add_lead(
     return {
         "message": "Lead added successfully",
         "lead_id": lead.id,
+        "remarks": lead.remarks or "",
         "hubspot_sync": hubspot_sync.get("status", "unknown"),
         "hubspot_association": hubspot_sync.get("association", "unknown"),
+    }
+
+
+@router.post("/leads/me")
+def add_lead_me(
+    req: LeadCreateReq,
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return add_lead(uid=current_user["user_id"], req=req, db=db, current_user=current_user)
+
+
+@router.post("/me/leads")
+def add_lead_me_v2(
+    req: LeadCreateReq,
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return add_lead(uid=current_user["user_id"], req=req, db=db, current_user=current_user)
+
+
+@router.delete("/me/leads/{lead_id}")
+def delete_lead_me(
+    lead_id: int,
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    u = db.query(User).filter(User.id == current_user["user_id"]).first()
+    if not u or not _can_access_introducer(u):
+        raise HTTPException(404, "Introducer dashboard not found")
+
+    lead = (
+        db.query(Lead)
+        .filter(Lead.id == lead_id, Lead.introducer_id == u.id)
+        .first()
+    )
+    if not lead:
+        raise HTTPException(404, "Lead not found")
+    if lead.customer_id is not None or lead.status == "converted":
+        raise HTTPException(400, "Only non-converted leads can be deleted")
+
+    hubspot_result = {"status": "skipped"}
+    if lead.email:
+        try:
+            hubspot_result = backout_lead_referral(
+                introducer_email=u.identifier,
+                lead_email=lead.email,
+            )
+        except HubSpotError as exc:
+            hubspot_result = {"status": f"failed: {exc}"}
+
+    db.delete(lead)
+    db.commit()
+
+    return {
+        "message": "Lead removed from introducer dashboard and marked BACKOUT in HubSpot",
+        "lead_id": lead_id,
+        "hubspot": hubspot_result,
+    }
+
+
+@router.patch("/me/leads/{lead_id}/remarks")
+def update_lead_remarks_me(
+    lead_id: int,
+    req: LeadRemarksUpdateReq,
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    u = db.query(User).filter(User.id == current_user["user_id"]).first()
+    if not u or not _can_access_introducer(u):
+        raise HTTPException(404, "Introducer dashboard not found")
+
+    lead = (
+        db.query(Lead)
+        .filter(Lead.id == lead_id, Lead.introducer_id == u.id)
+        .first()
+    )
+    if not lead:
+        raise HTTPException(404, "Lead not found")
+    if lead.customer_id is not None or lead.status == "converted":
+        raise HTTPException(400, "Remarks can be updated only for non-converted leads")
+
+    lead.remarks = (req.remarks or "").strip()
+    db.commit()
+    db.refresh(lead)
+
+    try:
+        hubspot_sync = create_or_update_lead_with_referrer_association(
+            introducer_email=u.identifier,
+            lead_email=lead.email or "",
+            firstname=lead.first_name or "",
+            lastname=lead.last_name or "",
+            mobile=lead.phone_number or "",
+            referral_code_used=u.referral_code,
+            remarks=lead.remarks or "",
+        )
+    except HubSpotError as exc:
+        return {
+            "message": "Remarks updated locally, HubSpot sync failed",
+            "lead_id": lead.id,
+            "remarks": lead.remarks or "",
+            "hubspot_sync": f"failed: {exc}",
+        }
+
+    return {
+        "message": "Lead remarks updated",
+        "lead_id": lead.id,
+        "remarks": lead.remarks or "",
+        "hubspot_sync": hubspot_sync.get("status", "unknown"),
     }
 
 
@@ -189,6 +340,7 @@ def get_introducer_contacts(
                     "last_name": lead.last_name or "",
                     "email": lead.email or "",
                     "phone_number": lead.phone_number or "",
+                    "remarks": lead.remarks or "",
                     "status": lead.status,
                     "date": lead.date.strftime("%Y-%m-%d"),
                 }
@@ -202,3 +354,19 @@ def get_introducer_contacts(
             "leads": len(non_converted_leads),
         },
     }
+
+
+@router.get("/contacts/me")
+def get_introducer_contacts_me(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_introducer_contacts(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
+@router.get("/me/contacts")
+def get_introducer_contacts_me_v2(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_introducer_contacts(uid=current_user["user_id"], db=db, current_user=current_user)

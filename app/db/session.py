@@ -45,6 +45,8 @@ def apply_runtime_migrations():
                 conn.execute(text("ALTER TABLE leads ADD COLUMN email VARCHAR"))
             if "phone_number" not in lead_columns:
                 conn.execute(text("ALTER TABLE leads ADD COLUMN phone_number VARCHAR"))
+            if "remarks" not in lead_columns:
+                conn.execute(text("ALTER TABLE leads ADD COLUMN remarks TEXT"))
 
 
 def get_db():

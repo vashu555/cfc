@@ -265,3 +265,19 @@ def get_profile(
         "can_access_introducer": True if (user.role == "introducer" or user.is_introducer) else False,
         "default_dashboard": user.default_dashboard or "customer",
     }
+
+
+@router.get("/profile/me")
+def get_profile_me(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_profile(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
+@router.get("/me/profile")
+def get_profile_me_v2(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_profile(uid=current_user["user_id"], db=db, current_user=current_user)

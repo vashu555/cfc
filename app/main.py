@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from app.db.session import engine, Base, apply_runtime_migrations
 from app.api.v1.endpoints import auth, introducer, customer, admin
 import os
@@ -20,6 +21,10 @@ app.add_middleware(
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND_HTML_PATH = os.path.join(BASE_DIR, "web-frontend", "index.HTML")
+FRONTEND_ASSETS_PATH = os.path.join(BASE_DIR, "web-frontend", "assets")
+
+if os.path.isdir(FRONTEND_ASSETS_PATH):
+    app.mount("/assets", StaticFiles(directory=FRONTEND_ASSETS_PATH), name="assets")
 
 @app.get("/")
 async def serve_frontend():

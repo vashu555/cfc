@@ -129,6 +129,7 @@ def create_lead_contact(
     lastname: str,
     mobile: str,
     referral_code_used: str | None = None,
+    remarks: str | None = None,
 ) -> dict:
     # Intentionally no lifecycle property set for non-converted lead contacts.
     properties = {
@@ -139,6 +140,8 @@ def create_lead_contact(
     }
     if referral_code_used:
         properties[settings.HUBSPOT_REFERRAL_CODE_USED_PROPERTY] = referral_code_used
+    if remarks is not None:
+        properties[settings.HUBSPOT_LEAD_INFO_PROPERTY] = remarks
     return _request("POST", "/crm/v3/objects/contacts", {"properties": properties})
 
 
@@ -181,6 +184,43 @@ def link_contacts(customer_contact_id: str, referrer_contact_id: str, associatio
         f"/crm/v4/objects/contacts/{customer_contact_id}/associations/contacts/{referrer_contact_id}",
         payload,
     )
+
+
+def unlink_contacts_all(contact_id: str, related_contact_id: str) -> dict:
+    return _request(
+        "DELETE",
+        f"/crm/v4/objects/contacts/{contact_id}/associations/contacts/{related_contact_id}",
+    )
+
+
+def backout_lead_referral(*, introducer_email: str, lead_email: str) -> dict:
+    lead_contact = search_contact_by_email(lead_email)
+    if not lead_contact:
+        return {"status": "lead_not_found"}
+
+    update_contact_properties(
+        lead_contact["id"],
+        {
+            settings.HUBSPOT_REFERRAL_CODE_USED_PROPERTY: "BACKOUT",
+        },
+    )
+
+    referrer = search_contact_by_email(introducer_email)
+    if referrer:
+        try:
+            unlink_contacts_all(lead_contact["id"], referrer["id"])
+            association = "removed"
+        except HubSpotError:
+            association = "remove_failed"
+    else:
+        association = "referrer_not_found"
+
+    return {
+        "status": "backout_marked",
+        "association": association,
+        "lead_contact_id": lead_contact["id"],
+        "referrer_contact_id": referrer["id"] if referrer else None,
+    }
 
 
 def upsert_contact_for_role(
@@ -267,6 +307,7 @@ def create_or_update_lead_with_referrer_association(
     lastname: str,
     mobile: str,
     referral_code_used: str | None = None,
+    remarks: str | None = None,
 ) -> dict:
     referrer = search_contact_by_email(introducer_email)
     existing_lead = search_contact_by_email(lead_email)
@@ -278,6 +319,8 @@ def create_or_update_lead_with_referrer_association(
     }
     if referral_code_used:
         properties[settings.HUBSPOT_REFERRAL_CODE_USED_PROPERTY] = referral_code_used
+    if remarks is not None:
+        properties[settings.HUBSPOT_LEAD_INFO_PROPERTY] = remarks
 
     if existing_lead:
         lead_contact = update_contact_properties(existing_lead["id"], properties)
@@ -289,6 +332,7 @@ def create_or_update_lead_with_referrer_association(
             lastname=lastname,
             mobile=mobile,
             referral_code_used=referral_code_used,
+            remarks=remarks,
         )
         status = "created"
 

@@ -43,6 +43,22 @@ def get_customer_summary(
     }
 
 
+@router.get("/dashboard/me")
+def get_customer_summary_me(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_customer_summary(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
+@router.get("/me/dashboard")
+def get_customer_summary_me_v2(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return get_customer_summary(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
 @router.post("/become-introducer/{uid}")
 def become_introducer(
     uid: int,
@@ -93,6 +109,22 @@ def become_introducer(
         "token": token,
         "hubspot_sync": "updated",
     }
+
+
+@router.post("/become-introducer/me")
+def become_introducer_me(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return become_introducer(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
+@router.post("/me/become-introducer")
+def become_introducer_me_v2(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return become_introducer(uid=current_user["user_id"], db=db, current_user=current_user)
 
 
 @router.post("/become-customer/{uid}")
@@ -147,6 +179,22 @@ def become_customer(
     }
 
 
+@router.post("/become-customer/me")
+def become_customer_me(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return become_customer(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
+@router.post("/me/become-customer")
+def become_customer_me_v2(
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return become_customer(uid=current_user["user_id"], db=db, current_user=current_user)
+
+
 @router.post("/profile/set-default-dashboard/{uid}")
 def set_default_dashboard(
     uid: int,
@@ -180,3 +228,31 @@ def set_default_dashboard(
         "default_dashboard": desired,
         "token": token,
     }
+
+
+@router.post("/profile/set-default-dashboard/me")
+def set_default_dashboard_me(
+    dashboard: str,
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return set_default_dashboard(
+        uid=current_user["user_id"],
+        dashboard=dashboard,
+        db=db,
+        current_user=current_user,
+    )
+
+
+@router.post("/me/profile/set-default-dashboard")
+def set_default_dashboard_me_v2(
+    dashboard: str,
+    db: Session = Depends(get_db),
+    current_user: SessionUser = Depends(get_current_session_user),
+):
+    return set_default_dashboard(
+        uid=current_user["user_id"],
+        dashboard=dashboard,
+        db=db,
+        current_user=current_user,
+    )

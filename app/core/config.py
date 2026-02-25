@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     HUBSPOT_LIFECYCLE_PROPERTY: str = "lifecycle_stage"
     HUBSPOT_REFERRAL_CODE_PROPERTY: str = "referral_code"
     HUBSPOT_REFERRAL_CODE_USED_PROPERTY: str = "referral_code_used"
+    HUBSPOT_LEAD_INFO_PROPERTY: str = "info"
     HUBSPOT_REFERRER_LABEL: str = "Referrer"
     HUBSPOT_REVERSE_REFERRER_LABEL: str = "Referred-lead"
     HUBSPOT_REFERRER_ASSOCIATION_TYPE_ID: int = 0

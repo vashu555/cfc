@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, Column, Integer, String, Float, ForeignKey, DateTime
+from sqlalchemy import Boolean, Column, Integer, String, Float, ForeignKey, DateTime, Text
 from sqlalchemy.orm import relationship
 from app.db.session import Base
 import datetime
@@ -34,6 +34,7 @@ class Lead(Base):
     last_name = Column(String, nullable=True)
     email = Column(String, index=True, nullable=True)
     phone_number = Column(String, nullable=True)
+    remarks = Column(Text, nullable=True)
     status = Column(String, default="registered") # 'registered' or 'converted'
     date = Column(DateTime, default=datetime.datetime.utcnow)
     
