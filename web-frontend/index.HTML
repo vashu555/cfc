@@ -366,7 +366,7 @@
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                 <i data-lucide="lock" class="h-5 w-5 text-slate-400"></i>
                             </div>
-                            <input type="text" id="auth-input-otp" maxlength="6" required class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all tracking-[0.5em] font-mono text-lg text-center" placeholder="••••••">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" id="auth-input-otp" maxlength="6" required class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all tracking-[0.5em] font-mono text-lg text-center" placeholder="••••••">
                         </div>
                         <button type="button" onclick="resetAuthForm()" class="text-xs text-emerald-600 font-semibold mt-2 hover:underline">
                             Change details?
@@ -421,9 +421,11 @@
                     <button class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
                         <i data-lucide="user" class="w-5 h-5"></i>
                     </button>
-                    <div class="hidden group-hover:block absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg z-50">
-                        <button onclick="openProfileSettings('customer')" class="w-full text-left px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-t-xl">Profile Setting</button>
-                        <button onclick="handleLogout()" class="w-full text-left px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-b-xl">Logout</button>
+                    <div class="hidden group-hover:block absolute right-0 pt-2 w-44 z-50">
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-lg flex flex-col">
+                            <button onclick="openProfileSettings('customer')" class="w-full text-left px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-t-xl">Profile Setting</button>
+                            <button onclick="handleLogout()" class="w-full text-left px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-b-xl">Logout</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -499,9 +501,11 @@
                     <button class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center">
                         <i data-lucide="user" class="w-5 h-5"></i>
                     </button>
-                    <div class="hidden group-hover:block absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-xl shadow-lg z-50">
-                        <button onclick="openProfileSettings('introducer')" class="w-full text-left px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-t-xl">Profile Setting</button>
-                        <button onclick="handleLogout()" class="w-full text-left px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-b-xl">Logout</button>
+                    <div class="hidden group-hover:block absolute right-0 pt-2 w-44 z-50">
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-lg flex flex-col">
+                            <button onclick="openProfileSettings('introducer')" class="w-full text-left px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 rounded-t-xl">Profile Setting</button>
+                            <button onclick="handleLogout()" class="w-full text-left px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-b-xl">Logout</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -725,6 +729,7 @@
         let currentDashboardView = 'customer';
         let profileData = null;
         let profileRoleAction = null;
+        let profileFetchPromise = null;
 
         const rolesData = {
             introducer: { 
@@ -1320,9 +1325,92 @@
             }
         }
 
+        async function fetchProfileData(forceRefresh = false) {
+            const user = JSON.parse(localStorage.getItem('cfc_user') || '{}');
+            if (!user.id || !user.token) {
+                throw new Error("Please login again.");
+            }
+
+            if (!forceRefresh && profileData && profileData.id === user.id) {
+                return profileData;
+            }
+
+            if (!forceRefresh && profileFetchPromise) {
+                return profileFetchPromise;
+            }
+
+            profileFetchPromise = (async () => {
+                const response = await fetch(`${API_BASE_URL}/auth/profile/${user.id}`, {
+                    headers: getAuthHeaders()
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.detail || data.message || "Failed to load profile.");
+                }
+                profileData = data;
+                return data;
+            })();
+
+            try {
+                return await profileFetchPromise;
+            } finally {
+                profileFetchPromise = null;
+            }
+        }
+
+        function applyProfileToModal(data) {
+            const firstName = data.hubspot?.first_name || data.local?.first_name || '--';
+            const lastName = data.hubspot?.last_name || data.local?.last_name || '--';
+            const phone = data.hubspot?.phone_number || data.local?.phone_number || '--';
+            const email = data.email || '--';
+
+            document.getElementById('profile-first-name').innerText = firstName;
+            document.getElementById('profile-last-name').innerText = lastName;
+            document.getElementById('profile-phone').innerText = phone;
+            document.getElementById('profile-email').innerText = email;
+
+            const roleTab = document.getElementById('profile-tab-role');
+            const roleHelp = document.getElementById('profile-role-help');
+            const roleBtn = document.getElementById('profile-role-action-btn');
+
+            if (data.can_access_customer && data.can_access_introducer) {
+                roleTab.classList.add('hidden');
+                profileRoleAction = null;
+            } else if (currentDashboardView === 'customer' && data.can_access_customer && !data.can_access_introducer) {
+                roleTab.classList.remove('hidden');
+                roleHelp.innerText = "Enable Introducer capability while keeping customer capability.";
+                roleBtn.innerText = "Become Introducer";
+                profileRoleAction = 'become_introducer';
+            } else if (currentDashboardView === 'introducer' && data.can_access_introducer && !data.can_access_customer) {
+                roleTab.classList.remove('hidden');
+                roleHelp.innerText = "Enable Customer capability while keeping introducer capability.";
+                roleBtn.innerText = "Become Customer";
+                profileRoleAction = 'become_customer';
+            } else {
+                roleTab.classList.add('hidden');
+                profileRoleAction = null;
+            }
+
+            document.getElementById('profile-default-toggle').checked = (data.default_dashboard === 'introducer');
+            document.getElementById('profile-default-toggle').disabled = !data.can_access_introducer;
+
+            const switchBtn = document.getElementById('profile-switch-btn');
+            if (currentDashboardView === 'customer' && data.can_access_introducer) {
+                switchBtn.innerText = "Switch to Introducer Dashboard";
+                switchBtn.classList.remove('hidden');
+            } else if (currentDashboardView === 'introducer' && data.can_access_customer) {
+                switchBtn.innerText = "Switch to Customer Dashboard";
+                switchBtn.classList.remove('hidden');
+            } else {
+                switchBtn.classList.add('hidden');
+            }
+        }
+
         // --- DASHBOARDS ---
         async function loadDashboard(role, userId) {
             currentDashboardView = role;
+            // Prefetch profile in background so opening profile settings is instant.
+            fetchProfileData().catch(err => console.error("Profile prefetch failed:", err.message));
             
             if (role === 'customer') {
                 navigateTo('view-dash-customer');
@@ -1548,67 +1636,16 @@
 
             currentDashboardView = fromDashboard || currentDashboardView || 'customer';
             profileRoleAction = null;
-            profileData = null;
 
             try {
-                const response = await fetch(`${API_BASE_URL}/auth/profile/${user.id}`, {
-                    headers: getAuthHeaders()
-                });
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok) {
-                    throw new Error(data.detail || data.message || "Failed to load profile.");
-                }
-                profileData = data;
-
-                const firstName = data.hubspot?.first_name || data.local?.first_name || '--';
-                const lastName = data.hubspot?.last_name || data.local?.last_name || '--';
-                const phone = data.hubspot?.phone_number || data.local?.phone_number || '--';
-                const email = data.email || '--';
-
-                document.getElementById('profile-first-name').innerText = firstName;
-                document.getElementById('profile-last-name').innerText = lastName;
-                document.getElementById('profile-phone').innerText = phone;
-                document.getElementById('profile-email').innerText = email;
-
-                const roleTab = document.getElementById('profile-tab-role');
-                const roleHelp = document.getElementById('profile-role-help');
-                const roleBtn = document.getElementById('profile-role-action-btn');
-
-                if (data.can_access_customer && data.can_access_introducer) {
-                    roleTab.classList.add('hidden');
-                    profileRoleAction = null;
-                } else if (currentDashboardView === 'customer' && data.can_access_customer && !data.can_access_introducer) {
-                    roleTab.classList.remove('hidden');
-                    roleHelp.innerText = "Enable Introducer capability while keeping customer capability.";
-                    roleBtn.innerText = "Become Introducer";
-                    profileRoleAction = 'become_introducer';
-                } else if (currentDashboardView === 'introducer' && data.can_access_introducer && !data.can_access_customer) {
-                    roleTab.classList.remove('hidden');
-                    roleHelp.innerText = "Enable Customer capability while keeping introducer capability.";
-                    roleBtn.innerText = "Become Customer";
-                    profileRoleAction = 'become_customer';
-                } else {
-                    roleTab.classList.add('hidden');
-                    profileRoleAction = null;
-                }
-
-                document.getElementById('profile-default-toggle').checked = (data.default_dashboard === 'introducer');
-                document.getElementById('profile-default-toggle').disabled = !data.can_access_introducer;
-
-                const switchBtn = document.getElementById('profile-switch-btn');
-                if (currentDashboardView === 'customer' && data.can_access_introducer) {
-                    switchBtn.innerText = "Switch to Introducer Dashboard";
-                    switchBtn.classList.remove('hidden');
-                } else if (currentDashboardView === 'introducer' && data.can_access_customer) {
-                    switchBtn.innerText = "Switch to Customer Dashboard";
-                    switchBtn.classList.remove('hidden');
-                } else {
-                    switchBtn.classList.add('hidden');
-                }
-
+                const data = await fetchProfileData(false);
+                applyProfileToModal(data);
                 document.getElementById('profile-modal').classList.remove('hidden');
                 setProfileTab('personal');
                 lucide.createIcons();
+
+                // Refresh once in background to keep profile current.
+                fetchProfileData(true).catch(() => {});
             } catch (err) {
                 alert(err.message);
             }
@@ -1836,6 +1873,9 @@
 
         function handleLogout() {
             localStorage.removeItem('cfc_user');
+            profileData = null;
+            profileFetchPromise = null;
+            profileRoleAction = null;
             navigateTo('view-landing');
             resetAuthForm();
         }
